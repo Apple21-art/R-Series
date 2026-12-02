@@ -27,7 +27,5 @@
   ],
   "errors": [],
   "transport": "Chromium set_content; direct HTTP and file navigation blocked by test environment",
-  "pass": true,
-  "scientific_files_unchanged": 44,
-  "prior_suite_regression_checks": 40
+  "pass": true
 }

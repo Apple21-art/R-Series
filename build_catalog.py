@@ -56,6 +56,8 @@ kru=[]
 for name,source,description in MODULES:
  j=next(j for j in report["jobs"] if j["module"]==name)
  kru.append(dict(module=name,source=source,description=description,code=(P/source).read_text(),preview="\n".join((P/j["raw"]).read_text().splitlines()[:12]),raw=j["raw"],script=j["script"],records=j["records"],identical=j["identical"],returncode=j["returncode"]))
+from site_ui import apply
+apply()
 data=dict(kru=kru,labs=LABS,datasets=D,report=report,lab_documents=[(P/l[1]).read_text() for l in LABS])
 (P/'catalog.json').write_text(json.dumps({k:v for k,v in data.items() if k!='lab_documents'},ensure_ascii=False,separators=(',',':')))
 (P/'index.html').write_text((P/'dashboard.template.html').read_text().replace('__CATALOG__',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')))

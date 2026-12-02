@@ -60,7 +60,7 @@ button:hover{background:#eef5ff}
 table{width:100%;border-collapse:collapse;font:12px "Courier New",monospace;background:#fff}
 th,td{padding:6px 8px;border-bottom:1px solid #e1dccf;text-align:left;white-space:nowrap}
 th{background:#efe8d6;position:sticky;top:0;color:#333}
-iframe{width:100%;height:74vh;border:1px solid #8f8a7a;background:#fff}
+iframe{width:100%;height:82vh;border:1px solid #8f8a7a;background:#fff}
 #chart{display:block;width:100%;height:auto;background:#fff;border:1px solid #cfc6af}
 .pager{display:flex;gap:8px;align-items:center;margin-top:8px}
 hr{border:none;border-top:1px solid #d7cfbf;margin:12px 0}
@@ -133,10 +133,10 @@ hr{border:none;border-top:1px solid #d7cfbf;margin:12px 0}
         <div class="box"><h2>Laboratory viewer</h2><div class="inner">
           <div class="toolbar">
             <label>Choose a laboratory<select id="labselect"></select></label>
-            <a id="openlab" target="_blank" rel="noopener">open in its own page</a>
-            <a id="openmethods" target="_blank" rel="noopener">read methods</a>
+            <a id="openlab" target="_blank" rel="noopener">Open full laboratory ↗</a>
+            <a id="openmethods" target="_blank" rel="noopener">Read experiment methods</a>
           </div>
-          <p id="labnote" class="small"></p>
+          <p id="labnote" class="small"></p><p class="reader-inline">Choose a laboratory above. Use <b>Open full laboratory</b> for a larger workspace. The preview below has the same controls.</p>
           <iframe id="labframe" title="Selected laboratory"></iframe>
         </div></div>
       </section>
@@ -200,7 +200,7 @@ $('startreader').onclick=e=>{e.preventDefault();show('readerpage')};$('reader-la
 const records=C.report.jobs.reduce((a,b)=>a+b.records,0);
 for(const [v,t] of [[C.labs.length,'workspaces'],[C.datasets.length,'datasets'],[records.toLocaleString(),'native records rebuilt'],[C.report.jobs.filter(r=>r.returncode===0&&r.identical).length+'/'+C.report.jobs.length,'matching rebuilds']]){const c=el('div');c.className='metric';c.innerHTML=`<div class="n">${v}</div><div class="l">${t}</div>`;$('metrics').append(c)}
 function loadLab(i){const l=C.labs[i];$('labselect').value=i;let doc=C.lab_documents[i];if(['file:','http:','https:'].includes(location.protocol)){const base=new URL('.',new URL(l[1],location.href)).href;doc=doc.replace(/<head(?:\s[^>]*)?>/i,m=>m+'<base href="'+base.replaceAll('&','&amp;').replaceAll('"','&quot;')+'">');if(!/<base\s/i.test(doc))doc=doc.replace(/<html[^>]*>/i,m=>m+'<head><base href="'+base.replaceAll('&','&amp;').replaceAll('"','&quot;')+'"></head>')} $('labframe').srcdoc=doc;$('openlab').href=l[1];$('openmethods').href=l[3];$('labnote').textContent=l[2]};
-C.labs.forEach((l,i)=>{opt($('labselect'),i,l[0]);const c=el('div');c.className='labindex';const desc=el('div');const a=el('a',l[0]);a.href=l[1];a.className='linkbutton';a.onclick=e=>{e.preventDefault();loadLab(i);show('labpage')};desc.append(a,el('p',l[2]));const b=el('button','open');b.onclick=()=>{loadLab(i);show('labpage')};const num=el('span',String(i+1).padStart(2,'0'));num.className='num';c.append(num,desc,b);$('labcards').append(c)});
+C.labs.forEach((l,i)=>{opt($('labselect'),i,l[0]);const c=el('div');c.className='labindex';const desc=el('div');const a=el('a',l[0]);a.href=l[1];a.className='linkbutton';desc.append(a,el('p',l[2]));const b=el('button','Preview here');b.onclick=()=>{loadLab(i);show('labpage')};const num=el('span',String(i+1).padStart(2,'0'));num.className='num';c.append(num,desc,b);$('labcards').append(c)});
 $('labselect').onchange=e=>loadLab(+e.target.value);
 for(const [name,url,desc] of [['research guide','README.md','project scope and structure'],['research report','evidence/Research-Report.docx','editable report file'],['consolidated bibliography','BIBLIOGRAPHY.md','sources carried forward into the suite'],['data dictionary','DATA-DICTIONARY.md','units, identifiers, and field meanings'],['fluid methods','labs/SCIENCE-FAIR.md','ideal pressure experiment'],['quadrature notes','PREVIOUS-README.md','numerical verification notes'],['classroom experiments','independent-labs/METHODS.md','cooling, springs, and rainfall'],['thermal shape study','thermal-shapes/METHODS.md','equal-volume cooling comparison'],['hydrostatics methods','hydrostatics/METHODS.md','immersion and orientation notes'],['measurement validation','measurements/METHODS.md','using physical observations with Kru'],['historical audit','evidence/RocketLab-R313-Audit.md','limitations of the supplied reference project'],['cooling simulation checks','cooling-qa/METHODS.md','time integration, scratch isolation and strict record validation']]){const p=el('p');p.innerHTML=`<a href="${url}">${name}</a> — ${desc}`;$('docs').append(p)}
 $('compiler').textContent=C.report.compiler;
