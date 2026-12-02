@@ -1,0 +1,44 @@
+// Generic analytical stationary-specimen benchmarks; no vehicle solver.
+fn Pi()->f64 {ret K(314159265,100000000);}
+fn Sin(x:f64)->f64 {
+ var t:f64=x; var s:f64=x; var i:i32=1;
+ while i<=12 {t=F(0)-t*x*x/F(2*i*(2*i+1));s=s+t;i=i+1;}
+ ret s;
+}
+fn Integrand(x:f64,shape:i32)->f64 {
+ if shape==2 {ret x*x*x*x;}
+ let s:f64=Sin(Pi()*x);
+ if shape==0 {ret F(1)-K(9,4)*s*s;}
+ ret F(1)-F(4)*s*s;
+}
+fn Weight(x:f64,shape:i32)->f64 {
+ if shape==0 {ret Sin(Pi()*x);}
+ ret F(1);
+}
+fn Exact(shape:i32)->f64 {if shape==0 {ret K(0-1,2);} if shape==1 {ret F(0-1);} ret K(1,5);}
+fn Out(x:f64)->i32 {putc(32);ret Number(RoundSigned(x*F(100000000)));}
+fn main()->i32 {
+ var shape:i32=0;
+ while shape<3 {
+  var method:i32=0;
+  while method<3 {
+   var n:i32=4;
+   while n<=256 {
+    var j:i32=0;var sum:f64=F(0);var weights:f64=F(0);var count:i32=n+1;
+    if method==0 {count=n;}
+    while j<count {
+     var x:f64=F(j)/F(n);var a:f64=F(1);
+     if method==0 {x=(F(j)+K(1,2))/F(n);}
+     if method==1 {if j==0 {a=K(1,2);} if j==n {a=K(1,2);}}
+     if method==2 {if j>0 {if j<n {a=F(2);if j%2==1 {a=F(4);}}}}
+     let w:f64=a*Weight(x,shape);sum=sum+w*Integrand(x,shape);weights=weights+w;j=j+1;
+    }
+    let val:f64=sum/weights;let er:f64=abs64(val-Exact(shape));
+    let a:i32=Number(shape);putc(32);let b:i32=Number(method);putc(32);let c:i32=Number(n);putc(32);let d:i32=Number(count);let e:i32=Out(val);let f:i32=Out(er);putc(10);n=n*2;
+   }
+   method=method+1;
+  }
+  shape=shape+1;
+ }
+ ret 0;
+}

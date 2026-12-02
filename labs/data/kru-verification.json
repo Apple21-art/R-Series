@@ -1,0 +1,67 @@
+{
+  "compiler": "Kru R314 native compiler (fixed-size scalar arrays)",
+  "samples": {
+    "angles": 361,
+    "timeline": 1201,
+    "streamline_points": 804
+  },
+  "max_absolute_reference_error": {
+    "angles": 5.032974991006633e-07,
+    "timeline": 8.013337300383228e-07,
+    "streamfunction": 1.9292515722746373e-06
+  },
+  "native_mesh_audit": [
+    {
+      "model": "blunt",
+      "triangles": 23950,
+      "bounds_um": [
+        -114300,
+        114300,
+        -114300,
+        114300,
+        0,
+        927100
+      ],
+      "spans_mm": [
+        228.6,
+        228.6,
+        927.1
+      ]
+    },
+    {
+      "model": "cone",
+      "triangles": 23950,
+      "bounds_um": [
+        -114300,
+        114300,
+        -114300,
+        114300,
+        0,
+        927100
+      ],
+      "spans_mm": [
+        228.6,
+        228.6,
+        927.1
+      ]
+    },
+    {
+      "model": "sharp",
+      "triangles": 23950,
+      "bounds_um": [
+        -114300,
+        114300,
+        -114300,
+        114300,
+        0,
+        927100
+      ],
+      "spans_mm": [
+        228.6,
+        228.6,
+        927.1
+      ]
+    }
+  ],
+  "fixed_point_scale": 1000000
+}

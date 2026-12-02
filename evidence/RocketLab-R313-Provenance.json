@@ -1,0 +1,186 @@
+{
+  "archive_sha256": "65c4976696b346404e1f6a174b90630433b4911d4c69e5d9098999b969e03615",
+  "regular_files": 35,
+  "matches": {
+    "rocketlab.kru": true,
+    "dashboard.png": true
+  },
+  "entries": [
+    {
+      "path": "rocketlab/src/01_num.kru",
+      "bytes": 8378,
+      "sha256": "994e022017a4ba96f0d8f5cc8416022fc173b2a2c898f9a220f9a903b2f7da2b"
+    },
+    {
+      "path": "rocketlab/src/00_data.kru",
+      "bytes": 10310,
+      "sha256": "78c6db17a38918a7c3e190bb96d409ed7cbef6edea3ea42052b70b81f5ddcd88"
+    },
+    {
+      "path": "rocketlab/src/06_main.kru",
+      "bytes": 10460,
+      "sha256": "b37a53f598eb13ab72cace95fdce7b3bf43e6393a6165824660617b9be91c4d6"
+    },
+    {
+      "path": "rocketlab/src/04_sim.kru",
+      "bytes": 10549,
+      "sha256": "922b37b06d03d8725ab2c470443c736bbd197c07bd5fd91c1a09c600c76ec58f"
+    },
+    {
+      "path": "rocketlab/src/03_mesh.kru",
+      "bytes": 6578,
+      "sha256": "ccf3aa6c1bbbf3be3e28643121e5e4ea7786f407a9a10dcc991d7f3d6d0293fb"
+    },
+    {
+      "path": "rocketlab/src/02_aero.kru",
+      "bytes": 8406,
+      "sha256": "e82e320fdf661a04823a287dae52a57495e0a9e0c840713d3c4159e76b045b76"
+    },
+    {
+      "path": "rocketlab/src/05_gfx.kru",
+      "bytes": 13191,
+      "sha256": "716e67c9cdb4af54c53a286c8cd761d1bee3d690e0a948d89b4f5d0ec5bfbbb7"
+    },
+    {
+      "path": "rocketlab/run.sh",
+      "bytes": 432,
+      "sha256": "d5f4f50c4569ece2c1afae99b393d641ddbbb2efd14b9c15129062c1b54d6c94"
+    },
+    {
+      "path": "rocketlab/rocketlab",
+      "bytes": 187330,
+      "sha256": "2450a389b7f16c0479a43c21eb4327d4c59b0903e4968f54d69b4fac5257f7ea"
+    },
+    {
+      "path": "rocketlab/meshes/cone.stl",
+      "bytes": 1678634,
+      "sha256": "20bb49991773369c5a55bb33734f6b3e817974ce4f49a20529de8b5b088e925b"
+    },
+    {
+      "path": "rocketlab/meshes/blunt.stl",
+      "bytes": 4145134,
+      "sha256": "2078d65970f8da9c3204be9d36b8edadd53e3df948425daf0d532136dd6a9a92"
+    },
+    {
+      "path": "rocketlab/meshes/sharp_cone.stl",
+      "bytes": 50684,
+      "sha256": "499f9ce40e7290e860d34b768acfd6bb3d5a2b5c8606634d0c5d97b60262bfff"
+    },
+    {
+      "path": "rocketlab/README.md",
+      "bytes": 3195,
+      "sha256": "b1001ee97f109f0d834452229cb5a3a3f56952d83aba22f2f72caf945b84f791"
+    },
+    {
+      "path": "rocketlab/test/t5_main.kru",
+      "bytes": 778,
+      "sha256": "c7232c71fcdef7511bd6679a67b9cbf034a883bf12fbf0624e9a06cccd5308ed"
+    },
+    {
+      "path": "rocketlab/test/t1_main.kru",
+      "bytes": 1655,
+      "sha256": "c2732dd2765f74dbedae1d09a7880fe615ee8042baacd9246eba5b986430cec6"
+    },
+    {
+      "path": "rocketlab/test/t3_main.kru",
+      "bytes": 1026,
+      "sha256": "710f9b2334b108583930c8cf0773504175e15d9d2c8d486666f34d3b360d32cc"
+    },
+    {
+      "path": "rocketlab/test/t2_main.kru",
+      "bytes": 829,
+      "sha256": "646415c5ec3e1123881ce81f877760c7a0ef412aa48657617f81612ae01b3e5f"
+    },
+    {
+      "path": "rocketlab/test/t4_main.kru",
+      "bytes": 1389,
+      "sha256": "e7a079e6f45ac4fd647c494b0d82c5e944717cdd1a8ba38d4ff3d049ba382659"
+    },
+    {
+      "path": "rocketlab/test/t6_main.kru",
+      "bytes": 1002,
+      "sha256": "8ba6f185858cea8ac7e17fdc7a7d2e2926426bd3602972b7ea9c2c6aed01f25e"
+    },
+    {
+      "path": "rocketlab/output/report.txt",
+      "bytes": 488,
+      "sha256": "06b951d419e40419a4a1a9ed41811d823a67cade6316870f9df2afc1a4763e28"
+    },
+    {
+      "path": "rocketlab/output/dashboard.png",
+      "bytes": 50107,
+      "sha256": "21b5dc967a770472abe1ded05227b796cf75582e4b91dff6ebab1c904851c812"
+    },
+    {
+      "path": "rocketlab/output/dashboard.bmp",
+      "bytes": 5520054,
+      "sha256": "4d49c0e7610fcb99ed658c7d3c486cb739bddffae625d792ea6b05c99ce2eb50"
+    },
+    {
+      "path": "rocketlab/build/dash.png",
+      "bytes": 50107,
+      "sha256": "21b5dc967a770472abe1ded05227b796cf75582e4b91dff6ebab1c904851c812"
+    },
+    {
+      "path": "rocketlab/build/sharp_table.txt",
+      "bytes": 775,
+      "sha256": "2bf0f382393e230e3198bf5ce26f59bd3751fa6179769e47de642c628762a4f2"
+    },
+    {
+      "path": "rocketlab/build/report.txt",
+      "bytes": 488,
+      "sha256": "06b951d419e40419a4a1a9ed41811d823a67cade6316870f9df2afc1a4763e28"
+    },
+    {
+      "path": "rocketlab/build/dash.bmp",
+      "bytes": 5520054,
+      "sha256": "4d49c0e7610fcb99ed658c7d3c486cb739bddffae625d792ea6b05c99ce2eb50"
+    },
+    {
+      "path": "rocketlab/build/in3.stl",
+      "bytes": 5874452,
+      "sha256": "eeb91a523028757a4f4661e676d7ebdf014d895f1b89961d42925ee324cc1997"
+    },
+    {
+      "path": "rocketlab/rocketlab.kru",
+      "bytes": 67872,
+      "sha256": "f4122fd36b231e5e9fcf9af242751c8c459a4935ec0797c6e5de593c15bfc463"
+    },
+    {
+      "path": "rocketlab/tools/gen.py",
+      "bytes": 3329,
+      "sha256": "ef345ffec090b95f7340fb08eb3f58d61e140e9225ce72a8236a883bfaa4f40e"
+    },
+    {
+      "path": "rocketlab/tools/label_stl.py",
+      "bytes": 299,
+      "sha256": "db4e00973a4b5498aca4e31190ab1f3a03ff75f00a18309e687d0e68c9d96d89"
+    },
+    {
+      "path": "rocketlab/tools/step2stl.py",
+      "bytes": 661,
+      "sha256": "cb7bc23f9a8fcff5434ecccc0b1582c3a451f8d18fb9fe97ec028c9623b1ab1e"
+    },
+    {
+      "path": "rocketlab/tools/sim_check.py",
+      "bytes": 2773,
+      "sha256": "72aed41259685166424bc6418b5d6923d95dc366d2ce25278c8ca375380a936e"
+    },
+    {
+      "path": "rocketlab/tools/__pycache__/reference_check.cpython-313.pyc",
+      "bytes": 8500,
+      "sha256": "4cd23f3dd55d633e3f3c53e6078a35e55162b550643934652cc0427ae2dc8f57"
+    },
+    {
+      "path": "rocketlab/tools/reference_check.py",
+      "bytes": 2968,
+      "sha256": "0e60559473dda2c759c919e113bfe12677617d5809066719b6cdfe9dae9330d6"
+    },
+    {
+      "path": "rocketlab/build.sh",
+      "bytes": 348,
+      "sha256": "dab8062897b6e1a4da27b0d71baf668d2d9fd1aaa79b87febcf52fa061aa39f8"
+    }
+  ],
+  "scope": "Read-only archive integrity and provenance; executables not run."
+}

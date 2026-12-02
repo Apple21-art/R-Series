@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "checks": [
+    "demo rendering",
+    "JSON import",
+    "invalid file rejection",
+    "CSV template download"
+  ],
+  "errors": [],
+  "scope": "Standalone viewer loaded directly in Chromium; integrated navigation not retested."
+}

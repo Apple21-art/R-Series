@@ -1,0 +1,21 @@
+// General-purpose independent laboratory observations. Fixed point 1e-4.
+// Header: count, reference, standard uncertainty B (offset by 100000000).
+fn Out(x:f64)->i32 {putc(32);ret Number(RoundSigned(x*F(10000)));}
+fn Decode(b:buffer,k:i32)->f64 {ret F(Word(b,k)-100000000)/F(10000);}
+fn main()->i32 {
+ let head:buffer=buf(12); if ReadAll(head)==0 {ret 1;}
+ let n:i32=Word(head,0); if n<2 {ret 2;} if n>1000 {ret 2;}
+ let reference:f64=Decode(head,4);let ub:f64=Decode(head,8);
+ if abs64(reference)>F(1000) {ret 4;} if ub<F(0) {ret 4;} if ub>F(1000) {ret 4;}
+ let data:buffer=buf(n*4); if ReadAll(data)==0 {ret 3;} if getc()!=(0-1) {ret 3;}
+ var i:i32=0;var mean:f64=F(0);var m2:f64=F(0);var lo:f64=F(1001);var hi:f64=F(0)-F(1001);
+ while i<n {
+  let x:f64=Decode(data,i*4);
+  if abs64(x)>F(1000) {ret 4;}
+  let d:f64=x-mean;mean=mean+d/F(i+1);m2=m2+d*(x-mean);
+  lo=Min(lo,x);hi=Max(hi,x);i=i+1;
+ }
+ let sd:f64=sqrt64(Max(F(0),m2/F(n-1)));
+ let ua:f64=sd/sqrt64(F(n));let uc:f64=sqrt64(ua*ua+ub*ub);
+ let a:i32=Number(n);let b:i32=Out(mean);let c:i32=Out(lo);let d:i32=Out(hi);let e:i32=Out(sd);let f:i32=Out(ua);let g:i32=Out(uc);let h:i32=Out(mean-reference);putc(10);ret 0;
+}

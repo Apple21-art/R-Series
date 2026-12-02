@@ -1,0 +1,1601 @@
+scenario,trial,lag_samples,correlation
+Steady,0,1,
+Steady,0,2,
+Steady,0,3,
+Steady,0,4,
+Steady,0,5,
+Steady,0,6,
+Steady,0,7,
+Steady,0,8,
+Steady,0,9,
+Steady,0,10,
+Steady,0,11,
+Steady,0,12,
+Steady,0,13,
+Steady,0,14,
+Steady,0,15,
+Steady,0,16,
+Steady,0,17,
+Steady,0,18,
+Steady,0,19,
+Steady,0,20,
+Steady,0,21,
+Steady,0,22,
+Steady,0,23,
+Steady,0,24,
+Steady,0,25,
+Steady,0,26,
+Steady,0,27,
+Steady,0,28,
+Steady,0,29,
+Steady,0,30,
+Steady,0,31,
+Steady,0,32,
+Steady,0,33,
+Steady,0,34,
+Steady,0,35,
+Steady,0,36,
+Steady,0,37,
+Steady,0,38,
+Steady,0,39,
+Steady,0,40,
+Steady,1,1,
+Steady,1,2,
+Steady,1,3,
+Steady,1,4,
+Steady,1,5,
+Steady,1,6,
+Steady,1,7,
+Steady,1,8,
+Steady,1,9,
+Steady,1,10,
+Steady,1,11,
+Steady,1,12,
+Steady,1,13,
+Steady,1,14,
+Steady,1,15,
+Steady,1,16,
+Steady,1,17,
+Steady,1,18,
+Steady,1,19,
+Steady,1,20,
+Steady,1,21,
+Steady,1,22,
+Steady,1,23,
+Steady,1,24,
+Steady,1,25,
+Steady,1,26,
+Steady,1,27,
+Steady,1,28,
+Steady,1,29,
+Steady,1,30,
+Steady,1,31,
+Steady,1,32,
+Steady,1,33,
+Steady,1,34,
+Steady,1,35,
+Steady,1,36,
+Steady,1,37,
+Steady,1,38,
+Steady,1,39,
+Steady,1,40,
+Steady,2,1,
+Steady,2,2,
+Steady,2,3,
+Steady,2,4,
+Steady,2,5,
+Steady,2,6,
+Steady,2,7,
+Steady,2,8,
+Steady,2,9,
+Steady,2,10,
+Steady,2,11,
+Steady,2,12,
+Steady,2,13,
+Steady,2,14,
+Steady,2,15,
+Steady,2,16,
+Steady,2,17,
+Steady,2,18,
+Steady,2,19,
+Steady,2,20,
+Steady,2,21,
+Steady,2,22,
+Steady,2,23,
+Steady,2,24,
+Steady,2,25,
+Steady,2,26,
+Steady,2,27,
+Steady,2,28,
+Steady,2,29,
+Steady,2,30,
+Steady,2,31,
+Steady,2,32,
+Steady,2,33,
+Steady,2,34,
+Steady,2,35,
+Steady,2,36,
+Steady,2,37,
+Steady,2,38,
+Steady,2,39,
+Steady,2,40,
+Steady,3,1,
+Steady,3,2,
+Steady,3,3,
+Steady,3,4,
+Steady,3,5,
+Steady,3,6,
+Steady,3,7,
+Steady,3,8,
+Steady,3,9,
+Steady,3,10,
+Steady,3,11,
+Steady,3,12,
+Steady,3,13,
+Steady,3,14,
+Steady,3,15,
+Steady,3,16,
+Steady,3,17,
+Steady,3,18,
+Steady,3,19,
+Steady,3,20,
+Steady,3,21,
+Steady,3,22,
+Steady,3,23,
+Steady,3,24,
+Steady,3,25,
+Steady,3,26,
+Steady,3,27,
+Steady,3,28,
+Steady,3,29,
+Steady,3,30,
+Steady,3,31,
+Steady,3,32,
+Steady,3,33,
+Steady,3,34,
+Steady,3,35,
+Steady,3,36,
+Steady,3,37,
+Steady,3,38,
+Steady,3,39,
+Steady,3,40,
+Steady,4,1,
+Steady,4,2,
+Steady,4,3,
+Steady,4,4,
+Steady,4,5,
+Steady,4,6,
+Steady,4,7,
+Steady,4,8,
+Steady,4,9,
+Steady,4,10,
+Steady,4,11,
+Steady,4,12,
+Steady,4,13,
+Steady,4,14,
+Steady,4,15,
+Steady,4,16,
+Steady,4,17,
+Steady,4,18,
+Steady,4,19,
+Steady,4,20,
+Steady,4,21,
+Steady,4,22,
+Steady,4,23,
+Steady,4,24,
+Steady,4,25,
+Steady,4,26,
+Steady,4,27,
+Steady,4,28,
+Steady,4,29,
+Steady,4,30,
+Steady,4,31,
+Steady,4,32,
+Steady,4,33,
+Steady,4,34,
+Steady,4,35,
+Steady,4,36,
+Steady,4,37,
+Steady,4,38,
+Steady,4,39,
+Steady,4,40,
+Linear ramp,0,1,1.0
+Linear ramp,0,2,1.0
+Linear ramp,0,3,1.0
+Linear ramp,0,4,1.0
+Linear ramp,0,5,1.0
+Linear ramp,0,6,1.0
+Linear ramp,0,7,1.0
+Linear ramp,0,8,1.0
+Linear ramp,0,9,1.0
+Linear ramp,0,10,1.0
+Linear ramp,0,11,1.0
+Linear ramp,0,12,1.0
+Linear ramp,0,13,1.0
+Linear ramp,0,14,1.0
+Linear ramp,0,15,1.0
+Linear ramp,0,16,1.0
+Linear ramp,0,17,1.0
+Linear ramp,0,18,1.0
+Linear ramp,0,19,1.0
+Linear ramp,0,20,1.0
+Linear ramp,0,21,1.0
+Linear ramp,0,22,1.0
+Linear ramp,0,23,1.0
+Linear ramp,0,24,1.0
+Linear ramp,0,25,1.0
+Linear ramp,0,26,1.0
+Linear ramp,0,27,1.0
+Linear ramp,0,28,1.0
+Linear ramp,0,29,1.0
+Linear ramp,0,30,1.0
+Linear ramp,0,31,1.0
+Linear ramp,0,32,1.0
+Linear ramp,0,33,1.0
+Linear ramp,0,34,1.0
+Linear ramp,0,35,1.0
+Linear ramp,0,36,1.0
+Linear ramp,0,37,1.0
+Linear ramp,0,38,1.0
+Linear ramp,0,39,1.0
+Linear ramp,0,40,1.0
+Linear ramp,1,1,1.0
+Linear ramp,1,2,1.0
+Linear ramp,1,3,1.0
+Linear ramp,1,4,1.0
+Linear ramp,1,5,1.0
+Linear ramp,1,6,1.0
+Linear ramp,1,7,1.0
+Linear ramp,1,8,1.0
+Linear ramp,1,9,1.0
+Linear ramp,1,10,1.0
+Linear ramp,1,11,1.0
+Linear ramp,1,12,1.0
+Linear ramp,1,13,1.0
+Linear ramp,1,14,1.0
+Linear ramp,1,15,1.0
+Linear ramp,1,16,1.0
+Linear ramp,1,17,1.0
+Linear ramp,1,18,1.0
+Linear ramp,1,19,1.0
+Linear ramp,1,20,1.0
+Linear ramp,1,21,1.0
+Linear ramp,1,22,1.0
+Linear ramp,1,23,1.0
+Linear ramp,1,24,1.0
+Linear ramp,1,25,1.0
+Linear ramp,1,26,1.0
+Linear ramp,1,27,1.0
+Linear ramp,1,28,1.0
+Linear ramp,1,29,1.0
+Linear ramp,1,30,1.0
+Linear ramp,1,31,1.0
+Linear ramp,1,32,1.0
+Linear ramp,1,33,1.0
+Linear ramp,1,34,1.0
+Linear ramp,1,35,1.0
+Linear ramp,1,36,1.0
+Linear ramp,1,37,1.0
+Linear ramp,1,38,1.0
+Linear ramp,1,39,1.0
+Linear ramp,1,40,1.0
+Linear ramp,2,1,1.0
+Linear ramp,2,2,1.0
+Linear ramp,2,3,1.0
+Linear ramp,2,4,1.0
+Linear ramp,2,5,1.0
+Linear ramp,2,6,1.0
+Linear ramp,2,7,1.0
+Linear ramp,2,8,1.0
+Linear ramp,2,9,1.0
+Linear ramp,2,10,1.0
+Linear ramp,2,11,1.0
+Linear ramp,2,12,1.0
+Linear ramp,2,13,1.0
+Linear ramp,2,14,1.0
+Linear ramp,2,15,1.0
+Linear ramp,2,16,1.0
+Linear ramp,2,17,1.0
+Linear ramp,2,18,1.0
+Linear ramp,2,19,1.0
+Linear ramp,2,20,1.0
+Linear ramp,2,21,1.0
+Linear ramp,2,22,1.0
+Linear ramp,2,23,1.0
+Linear ramp,2,24,1.0
+Linear ramp,2,25,1.0
+Linear ramp,2,26,1.0
+Linear ramp,2,27,1.0
+Linear ramp,2,28,1.0
+Linear ramp,2,29,1.0
+Linear ramp,2,30,1.0
+Linear ramp,2,31,1.0
+Linear ramp,2,32,1.0
+Linear ramp,2,33,1.0
+Linear ramp,2,34,1.0
+Linear ramp,2,35,1.0
+Linear ramp,2,36,1.0
+Linear ramp,2,37,1.0
+Linear ramp,2,38,1.0
+Linear ramp,2,39,1.0
+Linear ramp,2,40,1.0
+Linear ramp,3,1,1.0
+Linear ramp,3,2,1.0
+Linear ramp,3,3,1.0
+Linear ramp,3,4,1.0
+Linear ramp,3,5,1.0
+Linear ramp,3,6,1.0
+Linear ramp,3,7,1.0
+Linear ramp,3,8,1.0
+Linear ramp,3,9,1.0
+Linear ramp,3,10,1.0
+Linear ramp,3,11,1.0
+Linear ramp,3,12,1.0
+Linear ramp,3,13,1.0
+Linear ramp,3,14,1.0
+Linear ramp,3,15,1.0
+Linear ramp,3,16,1.0
+Linear ramp,3,17,1.0
+Linear ramp,3,18,1.0
+Linear ramp,3,19,1.0
+Linear ramp,3,20,1.0
+Linear ramp,3,21,1.0
+Linear ramp,3,22,1.0
+Linear ramp,3,23,1.0
+Linear ramp,3,24,1.0
+Linear ramp,3,25,1.0
+Linear ramp,3,26,1.0
+Linear ramp,3,27,1.0
+Linear ramp,3,28,1.0
+Linear ramp,3,29,1.0
+Linear ramp,3,30,1.0
+Linear ramp,3,31,1.0
+Linear ramp,3,32,1.0
+Linear ramp,3,33,1.0
+Linear ramp,3,34,1.0
+Linear ramp,3,35,1.0
+Linear ramp,3,36,1.0
+Linear ramp,3,37,1.0
+Linear ramp,3,38,1.0
+Linear ramp,3,39,1.0
+Linear ramp,3,40,1.0
+Linear ramp,4,1,1.0
+Linear ramp,4,2,1.0
+Linear ramp,4,3,1.0
+Linear ramp,4,4,1.0
+Linear ramp,4,5,1.0
+Linear ramp,4,6,1.0
+Linear ramp,4,7,1.0
+Linear ramp,4,8,1.0
+Linear ramp,4,9,1.0
+Linear ramp,4,10,1.0
+Linear ramp,4,11,1.0
+Linear ramp,4,12,1.0
+Linear ramp,4,13,1.0
+Linear ramp,4,14,1.0
+Linear ramp,4,15,1.0
+Linear ramp,4,16,1.0
+Linear ramp,4,17,1.0
+Linear ramp,4,18,1.0
+Linear ramp,4,19,1.0
+Linear ramp,4,20,1.0
+Linear ramp,4,21,1.0
+Linear ramp,4,22,1.0
+Linear ramp,4,23,1.0
+Linear ramp,4,24,1.0
+Linear ramp,4,25,1.0
+Linear ramp,4,26,1.0
+Linear ramp,4,27,1.0
+Linear ramp,4,28,1.0
+Linear ramp,4,29,1.0
+Linear ramp,4,30,1.0
+Linear ramp,4,31,1.0
+Linear ramp,4,32,1.0
+Linear ramp,4,33,1.0
+Linear ramp,4,34,1.0
+Linear ramp,4,35,1.0
+Linear ramp,4,36,1.0
+Linear ramp,4,37,1.0
+Linear ramp,4,38,1.0
+Linear ramp,4,39,1.0
+Linear ramp,4,40,1.0
+Periodic gust,0,1,0.999657
+Periodic gust,0,2,0.998641
+Periodic gust,0,3,0.996969
+Periodic gust,0,4,0.99466
+Periodic gust,0,5,0.991733
+Periodic gust,0,6,0.988208
+Periodic gust,0,7,0.984104
+Periodic gust,0,8,0.97944
+Periodic gust,0,9,0.974238
+Periodic gust,0,10,0.968517
+Periodic gust,0,11,0.962296
+Periodic gust,0,12,0.955596
+Periodic gust,0,13,0.948435
+Periodic gust,0,14,0.940833
+Periodic gust,0,15,0.932809
+Periodic gust,0,16,0.924381
+Periodic gust,0,17,0.915567
+Periodic gust,0,18,0.906384
+Periodic gust,0,19,0.89685
+Periodic gust,0,20,0.886979
+Periodic gust,0,21,0.876789
+Periodic gust,0,22,0.866294
+Periodic gust,0,23,0.855509
+Periodic gust,0,24,0.844448
+Periodic gust,0,25,0.833123
+Periodic gust,0,26,0.821548
+Periodic gust,0,27,0.809733
+Periodic gust,0,28,0.797691
+Periodic gust,0,29,0.785431
+Periodic gust,0,30,0.772964
+Periodic gust,0,31,0.760299
+Periodic gust,0,32,0.747443
+Periodic gust,0,33,0.734406
+Periodic gust,0,34,0.721193
+Periodic gust,0,35,0.707812
+Periodic gust,0,36,0.694269
+Periodic gust,0,37,0.680568
+Periodic gust,0,38,0.666715
+Periodic gust,0,39,0.652714
+Periodic gust,0,40,0.638568
+Periodic gust,1,1,0.999657
+Periodic gust,1,2,0.998631
+Periodic gust,1,3,0.996925
+Periodic gust,1,4,0.994544
+Periodic gust,1,5,0.991491
+Periodic gust,1,6,0.987773
+Periodic gust,1,7,0.983396
+Periodic gust,1,8,0.978366
+Periodic gust,1,9,0.972691
+Periodic gust,1,10,0.966378
+Periodic gust,1,11,0.959436
+Periodic gust,1,12,0.951874
+Periodic gust,1,13,0.943701
+Periodic gust,1,14,0.934926
+Periodic gust,1,15,0.92556
+Periodic gust,1,16,0.915613
+Periodic gust,1,17,0.905095
+Periodic gust,1,18,0.894018
+Periodic gust,1,19,0.882392
+Periodic gust,1,20,0.870229
+Periodic gust,1,21,0.857539
+Periodic gust,1,22,0.844334
+Periodic gust,1,23,0.830625
+Periodic gust,1,24,0.816423
+Periodic gust,1,25,0.801739
+Periodic gust,1,26,0.786585
+Periodic gust,1,27,0.77097
+Periodic gust,1,28,0.754905
+Periodic gust,1,29,0.7384
+Periodic gust,1,30,0.721466
+Periodic gust,1,31,0.704113
+Periodic gust,1,32,0.686348
+Periodic gust,1,33,0.668182
+Periodic gust,1,34,0.649623
+Periodic gust,1,35,0.63068
+Periodic gust,1,36,0.61136
+Periodic gust,1,37,0.591671
+Periodic gust,1,38,0.571621
+Periodic gust,1,39,0.551217
+Periodic gust,1,40,0.530464
+Periodic gust,2,1,0.999657
+Periodic gust,2,2,0.998619
+Periodic gust,2,3,0.996867
+Periodic gust,2,4,0.994387
+Periodic gust,2,5,0.99116
+Periodic gust,2,6,0.987172
+Periodic gust,2,7,0.982404
+Periodic gust,2,8,0.97684
+Periodic gust,2,9,0.970465
+Periodic gust,2,10,0.963262
+Periodic gust,2,11,0.955216
+Periodic gust,2,12,0.946313
+Periodic gust,2,13,0.936538
+Periodic gust,2,14,0.92588
+Periodic gust,2,15,0.914325
+Periodic gust,2,16,0.901864
+Periodic gust,2,17,0.888488
+Periodic gust,2,18,0.874188
+Periodic gust,2,19,0.858959
+Periodic gust,2,20,0.842797
+Periodic gust,2,21,0.8257
+Periodic gust,2,22,0.807668
+Periodic gust,2,23,0.788704
+Periodic gust,2,24,0.768811
+Periodic gust,2,25,0.747999
+Periodic gust,2,26,0.726276
+Periodic gust,2,27,0.703656
+Periodic gust,2,28,0.680155
+Periodic gust,2,29,0.65579
+Periodic gust,2,30,0.630585
+Periodic gust,2,31,0.604562
+Periodic gust,2,32,0.577751
+Periodic gust,2,33,0.55018
+Periodic gust,2,34,0.521885
+Periodic gust,2,35,0.4929
+Periodic gust,2,36,0.463266
+Periodic gust,2,37,0.433023
+Periodic gust,2,38,0.402216
+Periodic gust,2,39,0.370891
+Periodic gust,2,40,0.339097
+Periodic gust,3,1,0.999657
+Periodic gust,3,2,0.998625
+Periodic gust,3,3,0.996895
+Periodic gust,3,4,0.994461
+Periodic gust,3,5,0.991318
+Periodic gust,3,6,0.987459
+Periodic gust,3,7,0.982879
+Periodic gust,3,8,0.977574
+Periodic gust,3,9,0.97154
+Periodic gust,3,10,0.964773
+Periodic gust,3,11,0.95727
+Periodic gust,3,12,0.949029
+Periodic gust,3,13,0.94005
+Periodic gust,3,14,0.930331
+Periodic gust,3,15,0.919872
+Periodic gust,3,16,0.908676
+Periodic gust,3,17,0.896743
+Periodic gust,3,18,0.884076
+Periodic gust,3,19,0.87068
+Periodic gust,3,20,0.856558
+Periodic gust,3,21,0.841716
+Periodic gust,3,22,0.826161
+Periodic gust,3,23,0.809898
+Periodic gust,3,24,0.792937
+Periodic gust,3,25,0.775285
+Periodic gust,3,26,0.756953
+Periodic gust,3,27,0.737952
+Periodic gust,3,28,0.718292
+Periodic gust,3,29,0.697985
+Periodic gust,3,30,0.677045
+Periodic gust,3,31,0.655485
+Periodic gust,3,32,0.63332
+Periodic gust,3,33,0.610564
+Periodic gust,3,34,0.587235
+Periodic gust,3,35,0.563349
+Periodic gust,3,36,0.538923
+Periodic gust,3,37,0.513976
+Periodic gust,3,38,0.488528
+Periodic gust,3,39,0.462597
+Periodic gust,3,40,0.436205
+Periodic gust,4,1,0.999657
+Periodic gust,4,2,0.998639
+Periodic gust,4,3,0.99696
+Periodic gust,4,4,0.994636
+Periodic gust,4,5,0.991684
+Periodic gust,4,6,0.988119
+Periodic gust,4,7,0.98396
+Periodic gust,4,8,0.979224
+Periodic gust,4,9,0.973928
+Periodic gust,4,10,0.968089
+Periodic gust,4,11,0.961727
+Periodic gust,4,12,0.954858
+Periodic gust,4,13,0.947501
+Periodic gust,4,14,0.939673
+Periodic gust,4,15,0.931391
+Periodic gust,4,16,0.922672
+Periodic gust,4,17,0.913534
+Periodic gust,4,18,0.903992
+Periodic gust,4,19,0.894063
+Periodic gust,4,20,0.883762
+Periodic gust,4,21,0.873104
+Periodic gust,4,22,0.862105
+Periodic gust,4,23,0.850777
+Periodic gust,4,24,0.839135
+Periodic gust,4,25,0.82719
+Periodic gust,4,26,0.814957
+Periodic gust,4,27,0.802445
+Periodic gust,4,28,0.789667
+Periodic gust,4,29,0.776632
+Periodic gust,4,30,0.763351
+Periodic gust,4,31,0.749832
+Periodic gust,4,32,0.736083
+Periodic gust,4,33,0.722114
+Periodic gust,4,34,0.70793
+Periodic gust,4,35,0.693538
+Periodic gust,4,36,0.678944
+Periodic gust,4,37,0.664154
+Periodic gust,4,38,0.649171
+Periodic gust,4,39,0.634001
+Periodic gust,4,40,0.618646
+Single pulse,0,1,0.998751
+Single pulse,0,2,0.995089
+Single pulse,0,3,0.989099
+Single pulse,0,4,0.980865
+Single pulse,0,5,0.97047
+Single pulse,0,6,0.958001
+Single pulse,0,7,0.943541
+Single pulse,0,8,0.927176
+Single pulse,0,9,0.908992
+Single pulse,0,10,0.889074
+Single pulse,0,11,0.86751
+Single pulse,0,12,0.844386
+Single pulse,0,13,0.819788
+Single pulse,0,14,0.793806
+Single pulse,0,15,0.766526
+Single pulse,0,16,0.738038
+Single pulse,0,17,0.708429
+Single pulse,0,18,0.67779
+Single pulse,0,19,0.646211
+Single pulse,0,20,0.61378
+Single pulse,0,21,0.58059
+Single pulse,0,22,0.546732
+Single pulse,0,23,0.512297
+Single pulse,0,24,0.477378
+Single pulse,0,25,0.442068
+Single pulse,0,26,0.406461
+Single pulse,0,27,0.37065
+Single pulse,0,28,0.33473
+Single pulse,0,29,0.298797
+Single pulse,0,30,0.262946
+Single pulse,0,31,0.227276
+Single pulse,0,32,0.191882
+Single pulse,0,33,0.156864
+Single pulse,0,34,0.122319
+Single pulse,0,35,0.088349
+Single pulse,0,36,0.055054
+Single pulse,0,37,0.022534
+Single pulse,0,38,-0.009107
+Single pulse,0,39,-0.039767
+Single pulse,0,40,-0.069341
+Single pulse,1,1,0.998751
+Single pulse,1,2,0.995089
+Single pulse,1,3,0.989099
+Single pulse,1,4,0.980865
+Single pulse,1,5,0.97047
+Single pulse,1,6,0.958001
+Single pulse,1,7,0.943541
+Single pulse,1,8,0.927176
+Single pulse,1,9,0.908992
+Single pulse,1,10,0.889074
+Single pulse,1,11,0.86751
+Single pulse,1,12,0.844386
+Single pulse,1,13,0.819788
+Single pulse,1,14,0.793806
+Single pulse,1,15,0.766526
+Single pulse,1,16,0.738038
+Single pulse,1,17,0.708429
+Single pulse,1,18,0.67779
+Single pulse,1,19,0.646211
+Single pulse,1,20,0.61378
+Single pulse,1,21,0.58059
+Single pulse,1,22,0.546732
+Single pulse,1,23,0.512297
+Single pulse,1,24,0.477378
+Single pulse,1,25,0.442068
+Single pulse,1,26,0.406461
+Single pulse,1,27,0.37065
+Single pulse,1,28,0.33473
+Single pulse,1,29,0.298797
+Single pulse,1,30,0.262946
+Single pulse,1,31,0.227276
+Single pulse,1,32,0.191882
+Single pulse,1,33,0.156864
+Single pulse,1,34,0.122319
+Single pulse,1,35,0.088349
+Single pulse,1,36,0.055054
+Single pulse,1,37,0.022534
+Single pulse,1,38,-0.009107
+Single pulse,1,39,-0.039767
+Single pulse,1,40,-0.069341
+Single pulse,2,1,0.998751
+Single pulse,2,2,0.995089
+Single pulse,2,3,0.989099
+Single pulse,2,4,0.980865
+Single pulse,2,5,0.97047
+Single pulse,2,6,0.958001
+Single pulse,2,7,0.943541
+Single pulse,2,8,0.927176
+Single pulse,2,9,0.908992
+Single pulse,2,10,0.889074
+Single pulse,2,11,0.86751
+Single pulse,2,12,0.844386
+Single pulse,2,13,0.819788
+Single pulse,2,14,0.793806
+Single pulse,2,15,0.766526
+Single pulse,2,16,0.738038
+Single pulse,2,17,0.708429
+Single pulse,2,18,0.67779
+Single pulse,2,19,0.646211
+Single pulse,2,20,0.61378
+Single pulse,2,21,0.58059
+Single pulse,2,22,0.546732
+Single pulse,2,23,0.512297
+Single pulse,2,24,0.477378
+Single pulse,2,25,0.442068
+Single pulse,2,26,0.406461
+Single pulse,2,27,0.37065
+Single pulse,2,28,0.33473
+Single pulse,2,29,0.298797
+Single pulse,2,30,0.262946
+Single pulse,2,31,0.227276
+Single pulse,2,32,0.191882
+Single pulse,2,33,0.156864
+Single pulse,2,34,0.122319
+Single pulse,2,35,0.088349
+Single pulse,2,36,0.055054
+Single pulse,2,37,0.022534
+Single pulse,2,38,-0.009107
+Single pulse,2,39,-0.039767
+Single pulse,2,40,-0.069341
+Single pulse,3,1,0.998751
+Single pulse,3,2,0.995089
+Single pulse,3,3,0.989099
+Single pulse,3,4,0.980865
+Single pulse,3,5,0.97047
+Single pulse,3,6,0.958001
+Single pulse,3,7,0.943541
+Single pulse,3,8,0.927176
+Single pulse,3,9,0.908992
+Single pulse,3,10,0.889074
+Single pulse,3,11,0.86751
+Single pulse,3,12,0.844386
+Single pulse,3,13,0.819788
+Single pulse,3,14,0.793806
+Single pulse,3,15,0.766526
+Single pulse,3,16,0.738038
+Single pulse,3,17,0.708429
+Single pulse,3,18,0.67779
+Single pulse,3,19,0.646211
+Single pulse,3,20,0.61378
+Single pulse,3,21,0.58059
+Single pulse,3,22,0.546732
+Single pulse,3,23,0.512297
+Single pulse,3,24,0.477378
+Single pulse,3,25,0.442068
+Single pulse,3,26,0.406461
+Single pulse,3,27,0.37065
+Single pulse,3,28,0.33473
+Single pulse,3,29,0.298797
+Single pulse,3,30,0.262946
+Single pulse,3,31,0.227276
+Single pulse,3,32,0.191882
+Single pulse,3,33,0.156864
+Single pulse,3,34,0.122319
+Single pulse,3,35,0.088349
+Single pulse,3,36,0.055054
+Single pulse,3,37,0.022534
+Single pulse,3,38,-0.009107
+Single pulse,3,39,-0.039767
+Single pulse,3,40,-0.069341
+Single pulse,4,1,0.998751
+Single pulse,4,2,0.995089
+Single pulse,4,3,0.989099
+Single pulse,4,4,0.980865
+Single pulse,4,5,0.97047
+Single pulse,4,6,0.958001
+Single pulse,4,7,0.943541
+Single pulse,4,8,0.927176
+Single pulse,4,9,0.908992
+Single pulse,4,10,0.889074
+Single pulse,4,11,0.86751
+Single pulse,4,12,0.844386
+Single pulse,4,13,0.819788
+Single pulse,4,14,0.793806
+Single pulse,4,15,0.766526
+Single pulse,4,16,0.738038
+Single pulse,4,17,0.708429
+Single pulse,4,18,0.67779
+Single pulse,4,19,0.646211
+Single pulse,4,20,0.61378
+Single pulse,4,21,0.58059
+Single pulse,4,22,0.546732
+Single pulse,4,23,0.512297
+Single pulse,4,24,0.477378
+Single pulse,4,25,0.442068
+Single pulse,4,26,0.406461
+Single pulse,4,27,0.37065
+Single pulse,4,28,0.33473
+Single pulse,4,29,0.298797
+Single pulse,4,30,0.262946
+Single pulse,4,31,0.227276
+Single pulse,4,32,0.191882
+Single pulse,4,33,0.156864
+Single pulse,4,34,0.122319
+Single pulse,4,35,0.088349
+Single pulse,4,36,0.055054
+Single pulse,4,37,0.022534
+Single pulse,4,38,-0.009107
+Single pulse,4,39,-0.039767
+Single pulse,4,40,-0.069341
+Full direction rotation,0,1,
+Full direction rotation,0,2,
+Full direction rotation,0,3,
+Full direction rotation,0,4,
+Full direction rotation,0,5,
+Full direction rotation,0,6,
+Full direction rotation,0,7,
+Full direction rotation,0,8,
+Full direction rotation,0,9,
+Full direction rotation,0,10,
+Full direction rotation,0,11,
+Full direction rotation,0,12,
+Full direction rotation,0,13,
+Full direction rotation,0,14,
+Full direction rotation,0,15,
+Full direction rotation,0,16,
+Full direction rotation,0,17,
+Full direction rotation,0,18,
+Full direction rotation,0,19,
+Full direction rotation,0,20,
+Full direction rotation,0,21,
+Full direction rotation,0,22,
+Full direction rotation,0,23,
+Full direction rotation,0,24,
+Full direction rotation,0,25,
+Full direction rotation,0,26,
+Full direction rotation,0,27,
+Full direction rotation,0,28,
+Full direction rotation,0,29,
+Full direction rotation,0,30,
+Full direction rotation,0,31,
+Full direction rotation,0,32,
+Full direction rotation,0,33,
+Full direction rotation,0,34,
+Full direction rotation,0,35,
+Full direction rotation,0,36,
+Full direction rotation,0,37,
+Full direction rotation,0,38,
+Full direction rotation,0,39,
+Full direction rotation,0,40,
+Full direction rotation,1,1,
+Full direction rotation,1,2,
+Full direction rotation,1,3,
+Full direction rotation,1,4,
+Full direction rotation,1,5,
+Full direction rotation,1,6,
+Full direction rotation,1,7,
+Full direction rotation,1,8,
+Full direction rotation,1,9,
+Full direction rotation,1,10,
+Full direction rotation,1,11,
+Full direction rotation,1,12,
+Full direction rotation,1,13,
+Full direction rotation,1,14,
+Full direction rotation,1,15,
+Full direction rotation,1,16,
+Full direction rotation,1,17,
+Full direction rotation,1,18,
+Full direction rotation,1,19,
+Full direction rotation,1,20,
+Full direction rotation,1,21,
+Full direction rotation,1,22,
+Full direction rotation,1,23,
+Full direction rotation,1,24,
+Full direction rotation,1,25,
+Full direction rotation,1,26,
+Full direction rotation,1,27,
+Full direction rotation,1,28,
+Full direction rotation,1,29,
+Full direction rotation,1,30,
+Full direction rotation,1,31,
+Full direction rotation,1,32,
+Full direction rotation,1,33,
+Full direction rotation,1,34,
+Full direction rotation,1,35,
+Full direction rotation,1,36,
+Full direction rotation,1,37,
+Full direction rotation,1,38,
+Full direction rotation,1,39,
+Full direction rotation,1,40,
+Full direction rotation,2,1,
+Full direction rotation,2,2,
+Full direction rotation,2,3,
+Full direction rotation,2,4,
+Full direction rotation,2,5,
+Full direction rotation,2,6,
+Full direction rotation,2,7,
+Full direction rotation,2,8,
+Full direction rotation,2,9,
+Full direction rotation,2,10,
+Full direction rotation,2,11,
+Full direction rotation,2,12,
+Full direction rotation,2,13,
+Full direction rotation,2,14,
+Full direction rotation,2,15,
+Full direction rotation,2,16,
+Full direction rotation,2,17,
+Full direction rotation,2,18,
+Full direction rotation,2,19,
+Full direction rotation,2,20,
+Full direction rotation,2,21,
+Full direction rotation,2,22,
+Full direction rotation,2,23,
+Full direction rotation,2,24,
+Full direction rotation,2,25,
+Full direction rotation,2,26,
+Full direction rotation,2,27,
+Full direction rotation,2,28,
+Full direction rotation,2,29,
+Full direction rotation,2,30,
+Full direction rotation,2,31,
+Full direction rotation,2,32,
+Full direction rotation,2,33,
+Full direction rotation,2,34,
+Full direction rotation,2,35,
+Full direction rotation,2,36,
+Full direction rotation,2,37,
+Full direction rotation,2,38,
+Full direction rotation,2,39,
+Full direction rotation,2,40,
+Full direction rotation,3,1,
+Full direction rotation,3,2,
+Full direction rotation,3,3,
+Full direction rotation,3,4,
+Full direction rotation,3,5,
+Full direction rotation,3,6,
+Full direction rotation,3,7,
+Full direction rotation,3,8,
+Full direction rotation,3,9,
+Full direction rotation,3,10,
+Full direction rotation,3,11,
+Full direction rotation,3,12,
+Full direction rotation,3,13,
+Full direction rotation,3,14,
+Full direction rotation,3,15,
+Full direction rotation,3,16,
+Full direction rotation,3,17,
+Full direction rotation,3,18,
+Full direction rotation,3,19,
+Full direction rotation,3,20,
+Full direction rotation,3,21,
+Full direction rotation,3,22,
+Full direction rotation,3,23,
+Full direction rotation,3,24,
+Full direction rotation,3,25,
+Full direction rotation,3,26,
+Full direction rotation,3,27,
+Full direction rotation,3,28,
+Full direction rotation,3,29,
+Full direction rotation,3,30,
+Full direction rotation,3,31,
+Full direction rotation,3,32,
+Full direction rotation,3,33,
+Full direction rotation,3,34,
+Full direction rotation,3,35,
+Full direction rotation,3,36,
+Full direction rotation,3,37,
+Full direction rotation,3,38,
+Full direction rotation,3,39,
+Full direction rotation,3,40,
+Full direction rotation,4,1,
+Full direction rotation,4,2,
+Full direction rotation,4,3,
+Full direction rotation,4,4,
+Full direction rotation,4,5,
+Full direction rotation,4,6,
+Full direction rotation,4,7,
+Full direction rotation,4,8,
+Full direction rotation,4,9,
+Full direction rotation,4,10,
+Full direction rotation,4,11,
+Full direction rotation,4,12,
+Full direction rotation,4,13,
+Full direction rotation,4,14,
+Full direction rotation,4,15,
+Full direction rotation,4,16,
+Full direction rotation,4,17,
+Full direction rotation,4,18,
+Full direction rotation,4,19,
+Full direction rotation,4,20,
+Full direction rotation,4,21,
+Full direction rotation,4,22,
+Full direction rotation,4,23,
+Full direction rotation,4,24,
+Full direction rotation,4,25,
+Full direction rotation,4,26,
+Full direction rotation,4,27,
+Full direction rotation,4,28,
+Full direction rotation,4,29,
+Full direction rotation,4,30,
+Full direction rotation,4,31,
+Full direction rotation,4,32,
+Full direction rotation,4,33,
+Full direction rotation,4,34,
+Full direction rotation,4,35,
+Full direction rotation,4,36,
+Full direction rotation,4,37,
+Full direction rotation,4,38,
+Full direction rotation,4,39,
+Full direction rotation,4,40,
+Multi-frequency variation,0,1,0.938726
+Multi-frequency variation,0,2,0.774545
+Multi-frequency variation,0,3,0.547658
+Multi-frequency variation,0,4,0.30015
+Multi-frequency variation,0,5,0.065493
+Multi-frequency variation,0,6,-0.138666
+Multi-frequency variation,0,7,-0.31108
+Multi-frequency variation,0,8,-0.45748
+Multi-frequency variation,0,9,-0.577093
+Multi-frequency variation,0,10,-0.654923
+Multi-frequency variation,0,11,-0.665813
+Multi-frequency variation,0,12,-0.589425
+Multi-frequency variation,0,13,-0.426387
+Multi-frequency variation,0,14,-0.203344
+Multi-frequency variation,0,15,0.034117
+Multi-frequency variation,0,16,0.234111
+Multi-frequency variation,0,17,0.355076
+Multi-frequency variation,0,18,0.381767
+Multi-frequency variation,0,19,0.328204
+Multi-frequency variation,0,20,0.225187
+Multi-frequency variation,0,21,0.103258
+Multi-frequency variation,0,22,-0.019548
+Multi-frequency variation,0,23,-0.140649
+Multi-frequency variation,0,24,-0.265493
+Multi-frequency variation,0,25,-0.394594
+Multi-frequency variation,0,26,-0.513554
+Multi-frequency variation,0,27,-0.592597
+Multi-frequency variation,0,28,-0.597153
+Multi-frequency variation,0,29,-0.504716
+Multi-frequency variation,0,30,-0.316842
+Multi-frequency variation,0,31,-0.059091
+Multi-frequency variation,0,32,0.225912
+Multi-frequency variation,0,33,0.487972
+Multi-frequency variation,0,34,0.685215
+Multi-frequency variation,0,35,0.800594
+Multi-frequency variation,0,36,0.842725
+Multi-frequency variation,0,37,0.830374
+Multi-frequency variation,0,38,0.775941
+Multi-frequency variation,0,39,0.678579
+Multi-frequency variation,0,40,0.528294
+Multi-frequency variation,1,1,0.938726
+Multi-frequency variation,1,2,0.770874
+Multi-frequency variation,1,3,0.535407
+Multi-frequency variation,1,4,0.278301
+Multi-frequency variation,1,5,0.037275
+Multi-frequency variation,1,6,-0.16853
+Multi-frequency variation,1,7,-0.338868
+Multi-frequency variation,1,8,-0.481834
+Multi-frequency variation,1,9,-0.59928
+Multi-frequency variation,1,10,-0.677901
+Multi-frequency variation,1,11,-0.692575
+Multi-frequency variation,1,12,-0.621373
+Multi-frequency variation,1,13,-0.462408
+Multi-frequency variation,1,14,-0.24043
+Multi-frequency variation,1,15,-0.000485
+Multi-frequency variation,1,16,0.206333
+Multi-frequency variation,1,17,0.339803
+Multi-frequency variation,1,18,0.383697
+Multi-frequency variation,1,19,0.347812
+Multi-frequency variation,1,20,0.258462
+Multi-frequency variation,1,21,0.144301
+Multi-frequency variation,1,22,0.024589
+Multi-frequency variation,1,23,-0.095414
+Multi-frequency variation,1,24,-0.219573
+Multi-frequency variation,1,25,-0.349283
+Multi-frequency variation,1,26,-0.472598
+Multi-frequency variation,1,27,-0.561185
+Multi-frequency variation,1,28,-0.578557
+Multi-frequency variation,1,29,-0.49702
+Multi-frequency variation,1,30,-0.313419
+Multi-frequency variation,1,31,-0.053771
+Multi-frequency variation,1,32,0.234238
+Multi-frequency variation,1,33,0.496559
+Multi-frequency variation,1,34,0.691559
+Multi-frequency variation,1,35,0.803642
+Multi-frequency variation,1,36,0.841815
+Multi-frequency variation,1,37,0.824765
+Multi-frequency variation,1,38,0.764756
+Multi-frequency variation,1,39,0.660658
+Multi-frequency variation,1,40,0.502698
+Multi-frequency variation,2,1,0.938726
+Multi-frequency variation,2,2,0.770289
+Multi-frequency variation,2,3,0.534463
+Multi-frequency variation,2,4,0.278488
+Multi-frequency variation,2,5,0.038872
+Multi-frequency variation,2,6,-0.167556
+Multi-frequency variation,2,7,-0.341086
+Multi-frequency variation,2,8,-0.488179
+Multi-frequency variation,2,9,-0.608188
+Multi-frequency variation,2,10,-0.686592
+Multi-frequency variation,2,11,-0.700206
+Multi-frequency variation,2,12,-0.630277
+Multi-frequency variation,2,13,-0.474608
+Multi-frequency variation,2,14,-0.254303
+Multi-frequency variation,2,15,-0.012641
+Multi-frequency variation,2,16,0.197379
+Multi-frequency variation,2,17,0.333017
+Multi-frequency variation,2,18,0.37746
+Multi-frequency variation,2,19,0.342304
+Multi-frequency variation,2,20,0.256507
+Multi-frequency variation,2,21,0.149351
+Multi-frequency variation,2,22,0.03781
+Multi-frequency variation,2,23,-0.076153
+Multi-frequency variation,2,24,-0.198584
+Multi-frequency variation,2,25,-0.330892
+Multi-frequency variation,2,26,-0.458704
+Multi-frequency variation,2,27,-0.550177
+Multi-frequency variation,2,28,-0.567339
+Multi-frequency variation,2,29,-0.484283
+Multi-frequency variation,2,30,-0.300857
+Multi-frequency variation,2,31,-0.045239
+Multi-frequency variation,2,32,0.235401
+Multi-frequency variation,2,33,0.491294
+Multi-frequency variation,2,34,0.684783
+Multi-frequency variation,2,35,0.798895
+Multi-frequency variation,2,36,0.838473
+Multi-frequency variation,2,37,0.820915
+Multi-frequency variation,2,38,0.760302
+Multi-frequency variation,2,39,0.65728
+Multi-frequency variation,2,40,0.501709
+Multi-frequency variation,3,1,0.938726
+Multi-frequency variation,3,2,0.767901
+Multi-frequency variation,3,3,0.526674
+Multi-frequency variation,3,4,0.265644
+Multi-frequency variation,3,5,0.024847
+Multi-frequency variation,3,6,-0.1785
+Multi-frequency variation,3,7,-0.346489
+Multi-frequency variation,3,8,-0.487018
+Multi-frequency variation,3,9,-0.599895
+Multi-frequency variation,3,10,-0.670642
+Multi-frequency variation,3,11,-0.675324
+Multi-frequency variation,3,12,-0.59358
+Multi-frequency variation,3,13,-0.423647
+Multi-frequency variation,3,14,-0.191863
+Multi-frequency variation,3,15,0.051386
+Multi-frequency variation,3,16,0.25029
+Multi-frequency variation,3,17,0.365249
+Multi-frequency variation,3,18,0.384851
+Multi-frequency variation,3,19,0.325118
+Multi-frequency variation,3,20,0.218208
+Multi-frequency variation,3,21,0.09552
+Multi-frequency variation,3,22,-0.025658
+Multi-frequency variation,3,23,-0.1444
+Multi-frequency variation,3,24,-0.267259
+Multi-frequency variation,3,25,-0.394627
+Multi-frequency variation,3,26,-0.511074
+Multi-frequency variation,3,27,-0.585999
+Multi-frequency variation,3,28,-0.584591
+Multi-frequency variation,3,29,-0.483412
+Multi-frequency variation,3,30,-0.283849
+Multi-frequency variation,3,31,-0.016821
+Multi-frequency variation,3,32,0.266857
+Multi-frequency variation,3,33,0.516731
+Multi-frequency variation,3,34,0.699849
+Multi-frequency variation,3,35,0.806031
+Multi-frequency variation,3,36,0.843261
+Multi-frequency variation,3,37,0.827036
+Multi-frequency variation,3,38,0.767709
+Multi-frequency variation,3,39,0.663062
+Multi-frequency variation,3,40,0.501628
+Multi-frequency variation,4,1,0.938726
+Multi-frequency variation,4,2,0.769307
+Multi-frequency variation,4,3,0.530664
+Multi-frequency variation,4,4,0.271013
+Multi-frequency variation,4,5,0.029081
+Multi-frequency variation,4,6,-0.176998
+Multi-frequency variation,4,7,-0.347208
+Multi-frequency variation,4,8,-0.48805
+Multi-frequency variation,4,9,-0.600709
+Multi-frequency variation,4,10,-0.674812
+Multi-frequency variation,4,11,-0.68957
+Multi-frequency variation,4,12,-0.623035
+Multi-frequency variation,4,13,-0.468021
+Multi-frequency variation,4,14,-0.245268
+Multi-frequency variation,4,15,-0.00131
+Multi-frequency variation,4,16,0.209131
+Multi-frequency variation,4,17,0.343897
+Multi-frequency variation,4,18,0.386475
+Multi-frequency variation,4,19,0.347617
+Multi-frequency variation,4,20,0.25631
+Multi-frequency variation,4,21,0.143793
+Multi-frequency variation,4,22,0.028688
+Multi-frequency variation,4,23,-0.087414
+Multi-frequency variation,4,24,-0.21169
+Multi-frequency variation,4,25,-0.345463
+Multi-frequency variation,4,26,-0.473211
+Multi-frequency variation,4,27,-0.563089
+Multi-frequency variation,4,28,-0.57828
+Multi-frequency variation,4,29,-0.492697
+Multi-frequency variation,4,30,-0.304873
+Multi-frequency variation,4,31,-0.043276
+Multi-frequency variation,4,32,0.242005
+Multi-frequency variation,4,33,0.498281
+Multi-frequency variation,4,34,0.689118
+Multi-frequency variation,4,35,0.801881
+Multi-frequency variation,4,36,0.842626
+Multi-frequency variation,4,37,0.825554
+Multi-frequency variation,4,38,0.762564
+Multi-frequency variation,4,39,0.655485
+Multi-frequency variation,4,40,0.495801
+Combined variation,0,1,0.993752
+Combined variation,0,2,0.975492
+Combined variation,0,3,0.9462
+Combined variation,0,4,0.90713
+Combined variation,0,5,0.85974
+Combined variation,0,6,0.805638
+Combined variation,0,7,0.746538
+Combined variation,0,8,0.684247
+Combined variation,0,9,0.620637
+Combined variation,0,10,0.557634
+Combined variation,0,11,0.497181
+Combined variation,0,12,0.44119
+Combined variation,0,13,0.391474
+Combined variation,0,14,0.349672
+Combined variation,0,15,0.317159
+Combined variation,0,16,0.294976
+Combined variation,0,17,0.283772
+Combined variation,0,18,0.283772
+Combined variation,0,19,0.294771
+Combined variation,0,20,0.316156
+Combined variation,0,21,0.346943
+Combined variation,0,22,0.385818
+Combined variation,0,23,0.431197
+Combined variation,0,24,0.481275
+Combined variation,0,25,0.534088
+Combined variation,0,26,0.587578
+Combined variation,0,27,0.639663
+Combined variation,0,28,0.688326
+Combined variation,0,29,0.731694
+Combined variation,0,30,0.768127
+Combined variation,0,31,0.796282
+Combined variation,0,32,0.815169
+Combined variation,0,33,0.824165
+Combined variation,0,34,0.823008
+Combined variation,0,35,0.811761
+Combined variation,0,36,0.790764
+Combined variation,0,37,0.760576
+Combined variation,0,38,0.721924
+Combined variation,0,39,0.675669
+Combined variation,0,40,0.622787
+Combined variation,1,1,0.993752
+Combined variation,1,2,0.975369
+Combined variation,1,3,0.945664
+Combined variation,1,4,0.90577
+Combined variation,1,5,0.857083
+Combined variation,1,6,0.80121
+Combined variation,1,7,0.739909
+Combined variation,1,8,0.675052
+Combined variation,1,9,0.608573
+Combined variation,1,10,0.542429
+Combined variation,1,11,0.478562
+Combined variation,1,12,0.41885
+Combined variation,1,13,0.365065
+Combined variation,1,14,0.318823
+Combined variation,1,15,0.281535
+Combined variation,1,16,0.254351
+Combined variation,1,17,0.238109
+Combined variation,1,18,0.233283
+Combined variation,1,19,0.23995
+Combined variation,1,20,0.257759
+Combined variation,1,21,0.285928
+Combined variation,1,22,0.32326
+Combined variation,1,23,0.368188
+Combined variation,1,24,0.418831
+Combined variation,1,25,0.473074
+Combined variation,1,26,0.528664
+Combined variation,1,27,0.583309
+Combined variation,1,28,0.634773
+Combined variation,1,29,0.680973
+Combined variation,1,30,0.720057
+Combined variation,1,31,0.750472
+Combined variation,1,32,0.771001
+Combined variation,1,33,0.78079
+Combined variation,1,34,0.77935
+Combined variation,1,35,0.766543
+Combined variation,1,36,0.742557
+Combined variation,1,37,0.707874
+Combined variation,1,38,0.663236
+Combined variation,1,39,0.609616
+Combined variation,1,40,0.548187
+Combined variation,2,1,0.993752
+Combined variation,2,2,0.975209
+Combined variation,2,3,0.944966
+Combined variation,2,4,0.903999
+Combined variation,2,5,0.853623
+Combined variation,2,6,0.795442
+Combined variation,2,7,0.731269
+Combined variation,2,8,0.66305
+Combined variation,2,9,0.592784
+Combined variation,2,10,0.522454
+Combined variation,2,11,0.453975
+Combined variation,2,12,0.389156
+Combined variation,2,13,0.329682
+Combined variation,2,14,0.277103
+Combined variation,2,15,0.232822
+Combined variation,2,16,0.198077
+Combined variation,2,17,0.173912
+Combined variation,2,18,0.161121
+Combined variation,2,19,0.160183
+Combined variation,2,20,0.171186
+Combined variation,2,21,0.193755
+Combined variation,2,22,0.227004
+Combined variation,2,23,0.269527
+Combined variation,2,24,0.319442
+Combined variation,2,25,0.374483
+Combined variation,2,26,0.432125
+Combined variation,2,27,0.489738
+Combined variation,2,28,0.544727
+Combined variation,2,29,0.594652
+Combined variation,2,30,0.63732
+Combined variation,2,31,0.670841
+Combined variation,2,32,0.693665
+Combined variation,2,33,0.704599
+Combined variation,2,34,0.70283
+Combined variation,2,35,0.687938
+Combined variation,2,36,0.659915
+Combined variation,2,37,0.619173
+Combined variation,2,38,0.566541
+Combined variation,2,39,0.503241
+Combined variation,2,40,0.430839
+Combined variation,3,1,0.993752
+Combined variation,3,2,0.975284
+Combined variation,3,3,0.945293
+Combined variation,3,4,0.904829
+Combined variation,3,5,0.855245
+Combined variation,3,6,0.798146
+Combined variation,3,7,0.73532
+Combined variation,3,8,0.668679
+Combined variation,3,9,0.600194
+Combined variation,3,10,0.531839
+Combined variation,3,11,0.465543
+Combined variation,3,12,0.403151
+Combined variation,3,13,0.346393
+Combined variation,3,14,0.296856
+Combined variation,3,15,0.255955
+Combined variation,3,16,0.224895
+Combined variation,3,17,0.20463
+Combined variation,3,18,0.195812
+Combined variation,3,19,0.198727
+Combined variation,3,20,0.213247
+Combined variation,3,21,0.238786
+Combined variation,3,22,0.274289
+Combined variation,3,23,0.318249
+Combined variation,3,24,0.368767
+Combined variation,3,25,0.423635
+Combined variation,3,26,0.480457
+Combined variation,3,27,0.536767
+Combined variation,3,28,0.590149
+Combined variation,3,29,0.638344
+Combined variation,3,30,0.67933
+Combined variation,3,31,0.711381
+Combined variation,3,32,0.733112
+Combined variation,3,33,0.743492
+Combined variation,3,34,0.741863
+Combined variation,3,35,0.727939
+Combined variation,3,36,0.701802
+Combined variation,3,37,0.663893
+Combined variation,3,38,0.614987
+Combined variation,3,39,0.556173
+Combined variation,3,40,0.488811
+Combined variation,4,1,0.993752
+Combined variation,4,2,0.975467
+Combined variation,4,3,0.946089
+Combined variation,4,4,0.906847
+Combined variation,4,5,0.859189
+Combined variation,4,6,0.804719
+Combined variation,4,7,0.745163
+Combined variation,4,8,0.68234
+Combined variation,4,9,0.618138
+Combined variation,4,10,0.554489
+Combined variation,4,11,0.493338
+Combined variation,4,12,0.43659
+Combined variation,4,13,0.386053
+Combined variation,4,14,0.343362
+Combined variation,4,15,0.309904
+Combined variation,4,16,0.286743
+Combined variation,4,17,0.274568
+Combined variation,4,18,0.273656
+Combined variation,4,19,0.283856
+Combined variation,4,20,0.304604
+Combined variation,4,21,0.334948
+Combined variation,4,22,0.373594
+Combined variation,4,23,0.418955
+Combined variation,4,24,0.469206
+Combined variation,4,25,0.522352
+Combined variation,4,26,0.576297
+Combined variation,4,27,0.628919
+Combined variation,4,28,0.678159
+Combined variation,4,29,0.722104
+Combined variation,4,30,0.759074
+Combined variation,4,31,0.787686
+Combined variation,4,32,0.806903
+Combined variation,4,33,0.816059
+Combined variation,4,34,0.814844
+Combined variation,4,35,0.803282
+Combined variation,4,36,0.781683
+Combined variation,4,37,0.750586
+Combined variation,4,38,0.710722
+Combined variation,4,39,0.662968
+Combined variation,4,40,0.608336
+Calm,0,1,
+Calm,0,2,
+Calm,0,3,
+Calm,0,4,
+Calm,0,5,
+Calm,0,6,
+Calm,0,7,
+Calm,0,8,
+Calm,0,9,
+Calm,0,10,
+Calm,0,11,
+Calm,0,12,
+Calm,0,13,
+Calm,0,14,
+Calm,0,15,
+Calm,0,16,
+Calm,0,17,
+Calm,0,18,
+Calm,0,19,
+Calm,0,20,
+Calm,0,21,
+Calm,0,22,
+Calm,0,23,
+Calm,0,24,
+Calm,0,25,
+Calm,0,26,
+Calm,0,27,
+Calm,0,28,
+Calm,0,29,
+Calm,0,30,
+Calm,0,31,
+Calm,0,32,
+Calm,0,33,
+Calm,0,34,
+Calm,0,35,
+Calm,0,36,
+Calm,0,37,
+Calm,0,38,
+Calm,0,39,
+Calm,0,40,
+Calm,1,1,
+Calm,1,2,
+Calm,1,3,
+Calm,1,4,
+Calm,1,5,
+Calm,1,6,
+Calm,1,7,
+Calm,1,8,
+Calm,1,9,
+Calm,1,10,
+Calm,1,11,
+Calm,1,12,
+Calm,1,13,
+Calm,1,14,
+Calm,1,15,
+Calm,1,16,
+Calm,1,17,
+Calm,1,18,
+Calm,1,19,
+Calm,1,20,
+Calm,1,21,
+Calm,1,22,
+Calm,1,23,
+Calm,1,24,
+Calm,1,25,
+Calm,1,26,
+Calm,1,27,
+Calm,1,28,
+Calm,1,29,
+Calm,1,30,
+Calm,1,31,
+Calm,1,32,
+Calm,1,33,
+Calm,1,34,
+Calm,1,35,
+Calm,1,36,
+Calm,1,37,
+Calm,1,38,
+Calm,1,39,
+Calm,1,40,
+Calm,2,1,
+Calm,2,2,
+Calm,2,3,
+Calm,2,4,
+Calm,2,5,
+Calm,2,6,
+Calm,2,7,
+Calm,2,8,
+Calm,2,9,
+Calm,2,10,
+Calm,2,11,
+Calm,2,12,
+Calm,2,13,
+Calm,2,14,
+Calm,2,15,
+Calm,2,16,
+Calm,2,17,
+Calm,2,18,
+Calm,2,19,
+Calm,2,20,
+Calm,2,21,
+Calm,2,22,
+Calm,2,23,
+Calm,2,24,
+Calm,2,25,
+Calm,2,26,
+Calm,2,27,
+Calm,2,28,
+Calm,2,29,
+Calm,2,30,
+Calm,2,31,
+Calm,2,32,
+Calm,2,33,
+Calm,2,34,
+Calm,2,35,
+Calm,2,36,
+Calm,2,37,
+Calm,2,38,
+Calm,2,39,
+Calm,2,40,
+Calm,3,1,
+Calm,3,2,
+Calm,3,3,
+Calm,3,4,
+Calm,3,5,
+Calm,3,6,
+Calm,3,7,
+Calm,3,8,
+Calm,3,9,
+Calm,3,10,
+Calm,3,11,
+Calm,3,12,
+Calm,3,13,
+Calm,3,14,
+Calm,3,15,
+Calm,3,16,
+Calm,3,17,
+Calm,3,18,
+Calm,3,19,
+Calm,3,20,
+Calm,3,21,
+Calm,3,22,
+Calm,3,23,
+Calm,3,24,
+Calm,3,25,
+Calm,3,26,
+Calm,3,27,
+Calm,3,28,
+Calm,3,29,
+Calm,3,30,
+Calm,3,31,
+Calm,3,32,
+Calm,3,33,
+Calm,3,34,
+Calm,3,35,
+Calm,3,36,
+Calm,3,37,
+Calm,3,38,
+Calm,3,39,
+Calm,3,40,
+Calm,4,1,
+Calm,4,2,
+Calm,4,3,
+Calm,4,4,
+Calm,4,5,
+Calm,4,6,
+Calm,4,7,
+Calm,4,8,
+Calm,4,9,
+Calm,4,10,
+Calm,4,11,
+Calm,4,12,
+Calm,4,13,
+Calm,4,14,
+Calm,4,15,
+Calm,4,16,
+Calm,4,17,
+Calm,4,18,
+Calm,4,19,
+Calm,4,20,
+Calm,4,21,
+Calm,4,22,
+Calm,4,23,
+Calm,4,24,
+Calm,4,25,
+Calm,4,26,
+Calm,4,27,
+Calm,4,28,
+Calm,4,29,
+Calm,4,30,
+Calm,4,31,
+Calm,4,32,
+Calm,4,33,
+Calm,4,34,
+Calm,4,35,
+Calm,4,36,
+Calm,4,37,
+Calm,4,38,
+Calm,4,39,
+Calm,4,40,

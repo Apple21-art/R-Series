@@ -1,0 +1,15 @@
+{
+  "compiler": "Kru R314 native compiler (fixed-size scalar arrays)",
+  "scenarios": 8,
+  "trials": 40,
+  "samples": 9640,
+  "summary_records": 168,
+  "direction_records": 40,
+  "max_absolute_reference_error": {
+    "samples": 1.2032874110445846e-06,
+    "summary": 4.949900453965483e-07,
+    "circular_resultant": 4.4047454217377435e-07
+  },
+  "fixed_point_scale": 1000000,
+  "scope": "Synthetic environmental inputs only; phase variants are not probabilistic weather forecasts."
+}

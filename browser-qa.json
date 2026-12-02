@@ -1,0 +1,168 @@
+{
+  "checks": [
+    {
+      "name": "Homepage and navigation",
+      "pass": true
+    },
+    {
+      "name": "Beginner guide navigation and glossary",
+      "pass": true
+    },
+    {
+      "name": "Dataset 1: plot and table",
+      "pass": true
+    },
+    {
+      "name": "Dataset 2: plot and table",
+      "pass": true
+    },
+    {
+      "name": "Dataset 3: plot and table",
+      "pass": true
+    },
+    {
+      "name": "Dataset 4: plot and table",
+      "pass": true
+    },
+    {
+      "name": "Dataset 5: plot and table",
+      "pass": true
+    },
+    {
+      "name": "Dataset 6: plot and table",
+      "pass": true
+    },
+    {
+      "name": "Dataset 7: plot and table",
+      "pass": true
+    },
+    {
+      "name": "Dataset 8: plot and table",
+      "pass": true
+    },
+    {
+      "name": "Dataset 9: plot and table",
+      "pass": true
+    },
+    {
+      "name": "Dataset 10: plot and table",
+      "pass": true
+    },
+    {
+      "name": "Dataset 11: plot and table",
+      "pass": true
+    },
+    {
+      "name": "Dataset 12: plot and table",
+      "pass": true
+    },
+    {
+      "name": "Dataset 13: plot and table",
+      "pass": true
+    },
+    {
+      "name": "Dataset 14: plot and table",
+      "pass": true
+    },
+    {
+      "name": "Filtering, pagination, downsampling and complete CSV export",
+      "pass": true
+    },
+    {
+      "name": "Alternate graph axis",
+      "pass": true
+    },
+    {
+      "name": "Undefined correlation disclosure",
+      "pass": true
+    },
+    {
+      "name": "Documentation targets and rebuild status table",
+      "pass": true
+    },
+    {
+      "name": "Lab 1: embedded page and links",
+      "pass": true
+    },
+    {
+      "name": "Lab 1: representative controls",
+      "pass": true
+    },
+    {
+      "name": "Lab 2: embedded page and links",
+      "pass": true
+    },
+    {
+      "name": "Lab 2: representative controls",
+      "pass": true
+    },
+    {
+      "name": "Lab 3: embedded page and links",
+      "pass": true
+    },
+    {
+      "name": "Lab 3: representative controls",
+      "pass": true
+    },
+    {
+      "name": "Lab 4: embedded page and links",
+      "pass": true
+    },
+    {
+      "name": "Lab 4: representative controls",
+      "pass": true
+    },
+    {
+      "name": "Lab 5: embedded page and links",
+      "pass": true
+    },
+    {
+      "name": "Lab 5: representative controls",
+      "pass": true
+    },
+    {
+      "name": "Lab 6: embedded page and links",
+      "pass": true
+    },
+    {
+      "name": "Lab 6: representative controls",
+      "pass": true
+    },
+    {
+      "name": "Lab 7: embedded page and links",
+      "pass": true
+    },
+    {
+      "name": "Lab 7: representative controls",
+      "pass": true
+    },
+    {
+      "name": "Lab 8: embedded page and links",
+      "pass": true
+    },
+    {
+      "name": "Lab 8: representative controls",
+      "pass": true
+    },
+    {
+      "name": "Lab 9: embedded page and links",
+      "pass": true
+    },
+    {
+      "name": "Lab 9: representative controls",
+      "pass": true
+    },
+    {
+      "name": "Lab 10: embedded page and links",
+      "pass": true
+    },
+    {
+      "name": "Mobile homepage width",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "transport": "Chromium set_content (file:// blocked in sandbox).",
+  "scope": "UI rendering and representative controls, not physical validation.",
+  "status": "PASS"
+}

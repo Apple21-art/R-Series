@@ -1,0 +1,74 @@
+// Robust descriptive statistics for synthetic environmental inputs only.
+// Fixed-point speeds are sorted as integer words; all reductions are native.
+fn LoadSeries(c:i32,j:i32,b:buffer)->i32 {
+    var i:i32=0;
+    while i<241 {let z:i32=PutWord(b,i*4,RoundSigned(Speed(c,j,F(i)/F(20))*F(1000000))); i=i+1;}
+    ret 0;
+}
+fn SortWords(b:buffer)->i32 {
+    var i:i32=1;
+    while i<241 {
+        let x:i32=Word(b,i*4); var j:i32=i;
+        while j>0 {
+            let y:i32=Word(b,(j-1)*4);
+            if y<=x {break;}
+            let a:i32=PutWord(b,j*4,y); j=j-1;
+        }
+        let a:i32=PutWord(b,j*4,x); i=i+1;
+    }
+    ret 0;
+}
+fn Quantile(b:buffer,p:i32)->f64 {
+    let rank:i32=(241*p+99)/100-1;
+    ret F(Word(b,rank*4))/F(1000000);
+}
+fn EmitRobust(c:i32,j:i32,b:buffer)->i32 {
+    let x:i32=SortWords(b);
+    let median:f64=Quantile(b,50);
+    puts("Q"); putc(32); let a:i32=Number(c); putc(32); let d:i32=Number(j);
+    let e:i32=Out(Quantile(b,5)); let f:i32=Out(Quantile(b,25)); let g:i32=Out(median);
+    let h:i32=Out(Quantile(b,75)); let k:i32=Out(Quantile(b,95)); let l:i32=Out(Quantile(b,99));
+    var i:i32=0;
+    while i<241 {let y:i32=PutWord(b,i*4,RoundSigned(abs64(F(Word(b,i*4))/F(1000000)-median)*F(1000000))); i=i+1;}
+    let s:i32=SortWords(b); let m:i32=Out(Quantile(b,50)); putc(10); ret 0;
+}
+fn Weighted(c:i32,j:i32)->i32 {
+    var i:i32=0; var sum:f64=F(0); var variation:f64=F(0);
+    var prev:f64=Speed(c,j,F(0));
+    while i<240 {
+        let next:f64=Speed(c,j,F(i+1)/F(20));
+        sum=sum+(prev+next)/F(2); variation=variation+abs64(next-prev); prev=next; i=i+1;
+    }
+    puts("T"); putc(32); let a:i32=Number(c); putc(32); let b:i32=Number(j);
+    let d:i32=Out(sum/F(240)); let e:i32=Out(variation); putc(10); ret 0;
+}
+fn Lag(c:i32,j:i32,k:i32)->i32 {
+    var i:i32=0; var sx:f64=F(0); var sy:f64=F(0); var xx:f64=F(0); var yy:f64=F(0); var xy:f64=F(0);
+    while i<241-k {
+        let x:f64=Speed(c,j,F(i)/F(20)); let y:f64=Speed(c,j,F(i+k)/F(20));
+        sx=sx+x; sy=sy+y; xx=xx+x*x; yy=yy+y*y; xy=xy+x*y; i=i+1;
+    }
+    let n:f64=F(i); let vx:f64=xx-sx*sx/n; let vy:f64=yy-sy*sy/n;
+    var valid:i32=0; var r:f64=F(0);
+    if vx>K(1,100000000) {if vy>K(1,100000000) {valid=1; r=Max(F(0)-F(1),Min(F(1),(xy-sx*sy/n)/sqrt64(vx*vy)));}}
+    puts("L"); putc(32); let a:i32=Number(c); putc(32); let b:i32=Number(j); putc(32); let d:i32=Number(k);
+    putc(32); let e:i32=Number(valid); let f:i32=Out(r); putc(10); ret 0;
+}
+fn Block(c:i32,j:i32,k:i32)->i32 {
+    var i:i32=0; var s:f64=F(0);
+    while i<40 {let x:f64=Speed(c,j,F(k*40+i)/F(20)); let y:f64=Speed(c,j,F(k*40+i+1)/F(20)); s=s+(x+y)/F(2); i=i+1;}
+    puts("B"); putc(32); let a:i32=Number(c); putc(32); let b:i32=Number(j); putc(32); let d:i32=Number(k); let e:i32=Out(s/F(40)); putc(10); ret 0;
+}
+fn main()->i32 {
+    let b:buffer=buf(964); var c:i32=0;
+    while c<8 {var j:i32=0;
+        while j<5 {
+            let a:i32=LoadSeries(c,j,b); let q:i32=EmitRobust(c,j,b); let t:i32=Weighted(c,j);
+            var k:i32=1; while k<=40 {let l:i32=Lag(c,j,k); k=k+1;}
+            k=0; while k<6 {let d:i32=Block(c,j,k); k=k+1;}
+            j=j+1;
+        }
+        c=c+1;
+    }
+    ret 0;
+}

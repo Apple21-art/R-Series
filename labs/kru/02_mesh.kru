@@ -1,0 +1,53 @@
+// Input is a binary STL. Scale convention is one mesh unit per millimetre.
+// Reconstruct little-endian IEEE binary32 from the four bytes.
+fn Coordinate(b:buffer,k:i32)->f64 {
+    let exponent:i32=(b[k+3]%128)*2+b[k+2]/128;
+    let fraction:i32=(b[k+2]%128)*65536+b[k+1]*256+b[k];
+    if exponent==255 {ret F(200000);}
+    var value:f64=F(0);
+    if exponent==0 {
+        let tiny:u64=3936146074321813504;
+        value=F(fraction)*f64bits(tiny);
+    } else {
+        let power:u64=truncu64(F(exponent+896))*4503599627370496;
+        value=(F(1)+F(fraction)/F(8388608))*f64bits(power);
+    }
+    if b[k+3]>=128 {ret F(0)-value;} ret value;
+}
+
+// Signed scene quantities are stored in thousandths of a mm, offset in a u32.
+fn SetFixed(b:buffer,k:i32,x:f64)->i32 {
+    ret PutWord(b,k,200000000+RoundSigned(x*F(1000)));
+}
+fn Fixed(b:buffer,k:i32)->f64 {ret F(Word(b,k)-200000000)/F(1000);}
+
+fn Measure(mesh:buffer,n:i32,box:buffer)->i32 {
+    var axis:i32=0;
+    while axis<3 {
+        var lo:f64=F(100000); var hi:f64=F(0)-F(100000);
+        var i:i32=0;
+        while i<n {
+            var v:i32=0;
+            while v<3 {
+                let x:f64=Coordinate(mesh,i*50+12+v*12+axis*4);
+                if abs64(x)>F(100000) {ret 0;}
+                lo=Min(lo,x); hi=Max(hi,x);
+                v=v+1;
+            }
+            i=i+1;
+        }
+        let s:i32=SetFixed(box,axis*8,lo);
+        let t:i32=SetFixed(box,axis*8+4,hi);
+        axis=axis+1;
+    }
+    ret 1;
+}
+fn Stats(n:i32,box:buffer)->i32 {
+    let q:i32=Number(n);
+    var k:i32=0;
+    while k<24 {
+        putc(32); let s:i32=Number(Word(box,k)-200000000);
+        k=k+4;
+    }
+    putc(10); ret 0;
+}

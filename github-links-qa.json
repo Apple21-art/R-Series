@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "file": "index.html",
+      "links": 8,
+      "pass": true
+    },
+    {
+      "file": "dashboard.template.html",
+      "links": 8,
+      "pass": true
+    },
+    {
+      "file": "replay/index.html",
+      "links": 1,
+      "pass": true
+    },
+    {
+      "file": "replay/template.html",
+      "links": 1,
+      "pass": true
+    },
+    {
+      "browser": "homepage and Kru section links, section switch, mobile width",
+      "pass": true
+    }
+  ],
+  "note": "Link destinations inspected; no external navigation attempted."
+}

@@ -1,0 +1,10 @@
+{
+  "compiler": "Kru R314 native compiler (fixed-size scalar arrays)",
+  "records": 6786,
+  "configurations": 90,
+  "max_absolute_reference_discrepancy_C": 4.999999987376214e-07,
+  "repeatable": true,
+  "buffer_isolation": "native scratch sentinel and independent destination equality checked for every configuration",
+  "malformed_streams_rejected": 5,
+  "sha256": "8b73462548cac74dd9e4f6f9d32b801aa96dacdcfc24e674e308de71c3dc9546"
+}

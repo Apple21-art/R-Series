@@ -1,0 +1,8 @@
+// Standalone thermal experiment: equal-volume classroom solids, not vehicle components.
+fn Emit(x:f64)->i32 {putc(32);ret Number(RoundSigned(x*F(1000000)));}
+fn CubeRoot(x:f64)->f64 {var y:f64=F(1);var i:i32=0;while i<40 {y=(F(2)*y+x/(y*y))/F(3);i=i+1;}ret y;}
+fn ExpNeg(x:f64)->f64 {var y:f64=x;var n:i32=0;while y>K(1,2) {y=y/F(2);n=n+1;}var t:f64=F(1);var s:f64=F(1);var i:i32=1;while i<=14 {t=F(0)-t*y/F(i);s=s+t;i=i+1;}while n>0 {s=s*s;n=n-1;}ret s;}
+fn Area(shape:i32)->f64 {let pi:f64=K(314159265,100000000);let v:f64=K(1,1000);if shape==0 {let r:f64=CubeRoot(F(3)*v/(F(4)*pi));ret F(4)*pi*r*r;}if shape==1 {let l:f64=CubeRoot(v);ret F(6)*l*l;}let r:f64=CubeRoot(v/(F(2)*pi));ret F(6)*pi*r*r;}
+fn Ambient(mode:i32,j:i32)->f64 {if mode==0 {ret F(20);}if mode==1 {if j>30 {ret F(15);}ret F(25);}if (j/10)%2==0 {ret F(18);}ret F(25);}
+fn Row(s:i32,c:i32,j:i32,a:f64,b:f64,d:f64)->i32 {let q:i32=Number(s);putc(32);let w:i32=Number(c);putc(32);let e:i32=Number(j);let r:i32=Emit(a);let t:i32=Emit(b);let y:i32=Emit(d);putc(10);ret 0;}
+fn main()->i32 {var s:i32=0;while s<3 {let a:f64=Area(s);var c:i32=0;while c<9 {let h:f64=F(5*(1+c%3));let mode:i32=c/3;let bi:f64=h*K(1,1000)/(F(20)*a);let decay:f64=ExpNeg(h*a*F(60)/F(2500));var temp:f64=F(40);var j:i32=0;while j<=60 {let amb:f64=Ambient(mode,j);if j>0 {temp=amb+(temp-amb)*decay;}let z:i32=Row(s,c,j,temp,amb,bi);j=j+1;}let g:i32=Row(s,c,61,a,h,temp);c=c+1;}s=s+1;}ret 0;}

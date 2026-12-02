@@ -1,0 +1,54 @@
+// Numeric helpers for the R314 wide dialect.
+fn F(n:i32)->f64 { ret float64(n); }
+fn K(n:i32,d:i32)->f64 { ret float64(n)/float64(d); }
+fn Min(a:f64,b:f64)->f64 { if a<b {ret a;} ret b; }
+fn Max(a:f64,b:f64)->f64 { if a>b {ret a;} ret b; }
+
+// Nonnegative truncation. The caller chooses the highest bit needed.
+fn Whole(x:f64,bit0:i32)->i32 {
+    var n:i32=0; var bit:i32=bit0;
+    while bit>0 {
+        if F(n+bit)<=x {n=n+bit;}
+        bit=bit/2;
+    }
+    ret n;
+}
+fn RoundSigned(x:f64)->i32 {
+    let n:i32=Whole(abs64(x)+K(1,2),268435456);
+    if x<F(0) {ret 0-n;} ret n;
+}
+fn PutWord(b:buffer,k:i32,n:i32)->i32 {
+    b[k]=n%256; b[k+1]=(n/256)%256;
+    b[k+2]=(n/65536)%256; b[k+3]=n/16777216;
+    ret 0;
+}
+fn Word(b:buffer,k:i32)->i32 {
+    ret b[k]+256*b[k+1]+65536*b[k+2]+16777216*b[k+3];
+}
+fn Number(n:i32)->i32 {
+    if n<0 {putc(45); ret Number(0-n);}
+    if n>9 {let w:i32=Number(n/10);}
+    putc(48+n%10); ret 0;
+}
+fn ReadAll(b:buffer)->i32 {
+    let size:i32=buflen(b);
+    var pos:i32=0;
+    while pos<size {
+        let part:buffer=subbuf(b,pos,size-pos);
+        let got:i32=readbuf(part,size-pos);
+        if got<=0 {ret 0;}
+        pos=pos+got;
+    }
+    ret 1;
+}
+fn WriteAll(b:buffer)->i32 {
+    let size:i32=buflen(b);
+    var pos:i32=0;
+    while pos<size {
+        let part:buffer=subbuf(b,pos,size-pos);
+        let sent:i32=writebuf(part,size-pos);
+        if sent<=0 {ret 0;}
+        pos=pos+sent;
+    }
+    ret 1;
+}

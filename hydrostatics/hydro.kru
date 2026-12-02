@@ -1,0 +1,9 @@
+// Independent water-tank experiment: volume displacement of basic solids.
+fn CubeRoot(x:f64)->f64 {var y:f64=F(1);var i:i32=0;while i<40 {y=(F(2)*y+x/(y*y))/F(3);i=i+1;}ret y;}
+fn Height(s:i32)->f64 {let pi:f64=K(314159265,100000000);let v:f64=K(1,1000);if s==0 {ret F(2)*CubeRoot(F(3)*v/(F(4)*pi));}if s==1 {ret CubeRoot(v);}if s==2 {ret sqrt64(F(2))*CubeRoot(v);}ret F(2)*CubeRoot(v/(F(2)*pi));}
+fn Slice(s:i32,u:f64)->f64 {if s==0 {ret F(6)*u*(F(1)-u);}if s==2 {ret F(4)*Min(u,F(1)-u);}if s==4 {ret F(8)*sqrt64(Max(F(0),u*(F(1)-u)))/K(314159265,100000000);}ret F(1);}
+fn Integrate(s:i32,u:f64,n:i32)->f64 {let step:f64=u/F(n);var i:i32=0;var sum:f64=F(0);while i<n {sum=sum+Slice(s,(F(i)+K(1,2))*step);i=i+1;}ret sum*step;}
+fn Int(x:i32)->i32 {putc(32);ret Number(x);}
+fn Emit(x:f64,scale:i32)->i32 {ret Int(RoundSigned(x*F(scale)));}
+fn Row(s:i32,d:i32,n:i32,j:i32,v:f64,h:f64)->i32 {let a:i32=Number(s);let b:i32=Int(d);let c:i32=Int(n);let e:i32=Int(j);let f:i32=Emit(v,100000000);let g:i32=Emit(F(d)*K(981,100000)*v,1000000);let k:i32=Emit(F(d)*K(981,100000)*h*F(j)/F(20),1000000);putc(10);ret 0;}
+fn main()->i32 {var s:i32=0;while s<5 {let h:f64=Height(s);var d:i32=950;while d<=1050 {var n:i32=64;while n<=1024 {var j:i32=0;while j<=20 {let v:f64=Integrate(s,F(j)/F(20),n);let r:i32=Row(s,d,n,j,v,h);j=j+1;}n=n*4;}d=d+50;}s=s+1;}ret 0;}

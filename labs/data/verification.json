@@ -1,0 +1,27 @@
+{
+  "method": "Axisymmetric radial profile sampled from original STL sections, then normalized at shared join and equal visual height.",
+  "mesh_checks": {
+    "blunt": {
+      "shared_body_triangle_hash": "4c7d5fbe2f33f3642e992ad5999429695ab03e282fce8a98f52f2d87d7ddb403",
+      "STL_roundtrip_closed": true,
+      "GLB_triangle_count_matches": true,
+      "GLB_extent_matches": true,
+      "same_body_exact": true
+    },
+    "cone": {
+      "shared_body_triangle_hash": "4c7d5fbe2f33f3642e992ad5999429695ab03e282fce8a98f52f2d87d7ddb403",
+      "STL_roundtrip_closed": true,
+      "GLB_triangle_count_matches": true,
+      "GLB_extent_matches": true,
+      "same_body_exact": true
+    },
+    "sharp": {
+      "shared_body_triangle_hash": "4c7d5fbe2f33f3642e992ad5999429695ab03e282fce8a98f52f2d87d7ddb403",
+      "STL_roundtrip_closed": true,
+      "GLB_triangle_count_matches": true,
+      "GLB_extent_matches": true,
+      "same_body_exact": true
+    }
+  },
+  "no_flight_or_structural_results": true
+}

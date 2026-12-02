@@ -1,0 +1,87 @@
+// Independent synthetic wind time-series laboratory. No vehicle loads or flight model.
+fn Pi()->f64 {ret K(314159265,100000000);}
+fn Sin(x:f64)->f64 {
+    var a:f64=x;
+    while a>Pi() {a=a-F(2)*Pi();}
+    while a<F(0)-Pi() {a=a+F(2)*Pi();}
+    var term:f64=a; var sum:f64=a; var i:i32=1;
+    while i<=10 {term=F(0)-term*a*a/F((2*i)*(2*i+1)); sum=sum+term; i=i+1;}
+    ret sum;
+}
+fn Cos(x:f64)->f64 {ret Sin(x+Pi()/F(2));}
+fn Out(x:f64)->i32 {putc(32); ret Number(RoundSigned(x*F(1000000)));}
+fn Speed(caseid:i32,trial:i32,t:f64)->f64 {
+    let a:f64=Pi()*t/F(6);
+    let p:f64=F(trial)*K(71,100);
+    if caseid==0 {ret F(8);}
+    if caseid==1 {ret F(2)+t;}
+    if caseid==2 {ret F(8)+F(5)*Sin(a+p);}
+    if caseid==3 {ret F(5)+F(10)*Max(F(0),F(1)-abs64(t-F(6))/F(2));}
+    if caseid==4 {ret F(8);}
+    if caseid==5 {ret F(9)+F(2)*Sin(F(7)*a+p)+F(3)*Sin(F(13)*a-F(2)*p)+Sin(F(29)*a+p);}
+    if caseid==6 {ret Max(F(0),F(8)+F(4)*Sin(a+p)+F(3)*Sin(F(7)*a-p));}
+    ret F(0);
+}
+fn Heading(caseid:i32,trial:i32,t:f64)->f64 {
+    let a:f64=Pi()*t/F(6); let p:f64=F(trial)*K(71,100);
+    if caseid==4 {ret F(30)*t;}
+    if caseid==5 {ret F(40)*Sin(F(3)*a+p)+F(20)*Sin(F(11)*a);}
+    if caseid==6 {ret F(100)*Sin(a+p)+F(50)*Sin(F(5)*a-p);}
+    if caseid==2 {ret F(30)*Sin(a+p);}
+    ret F(0);
+}
+fn Sample(caseid:i32,trial:i32,i:i32,n:i32)->i32 {
+    let t:f64=F(12)*F(i)/F(n); let s:f64=Speed(caseid,trial,t); let h:f64=Heading(caseid,trial,t);
+    puts("D"); let a:i32=Number(caseid); putc(32); let b:i32=Number(trial); putc(32); let c:i32=Number(i);
+    let d:i32=Out(t); let e:i32=Out(s); let f:i32=Out(h); putc(10); ret 0;
+}
+fn Summary(caseid:i32,trial:i32,n:i32)->i32 {
+    var i:i32=0; var avg:f64=F(0); var m2:f64=F(0); var lo:f64=F(100); var hi:f64=F(0); var sq:f64=F(0);
+    while i<=n {
+        let s:f64=Speed(caseid,trial,F(12)*F(i)/F(n));
+        let delta:f64=s-avg; avg=avg+delta/F(i+1); m2=m2+delta*(s-avg);
+        lo=Min(lo,s); hi=Max(hi,s); sq=sq+s*s; i=i+1;
+    }
+    puts("S"); let a:i32=Number(caseid); putc(32); let b:i32=Number(trial); putc(32); let c:i32=Number(n+1);
+    let d:i32=Out(avg); let e:i32=Out(sqrt64(Max(F(0),m2/F(n+1)))); let f:i32=Out(lo); let g:i32=Out(hi); let h:i32=Out(sqrt64(sq/F(n+1))); putc(10); ret 0;
+}
+fn Directions(caseid:i32,trial:i32,n:i32)->i32 {
+    var i:i32=0; var x:f64=F(0); var y:f64=F(0); var count:i32=0; var above:i32=0;
+    while i<=n {
+        let t:f64=F(12)*F(i)/F(n); let s:f64=Speed(caseid,trial,t);
+        if s>F(0) {let h:f64=Heading(caseid,trial,t)*Pi()/F(180); x=x+Cos(h); y=y+Sin(h); count=count+1;}
+        if s>F(10) {above=above+1;}
+        i=i+1;
+    }
+    var r:f64=F(0); if count>0 {r=sqrt64(x*x+y*y)/F(count);}
+    puts("C"); let a:i32=Number(caseid); putc(32); let b:i32=Number(trial); putc(32); let c:i32=Number(count);
+    let d:i32=Out(r); let e:i32=Out(F(above)/F(n+1)); putc(10); ret 0;
+}
+fn Ensemble(caseid:i32)->i32 {
+    var j:i32=0; var count:i32=0; var avg:f64=F(0); var m2:f64=F(0); var lo:f64=F(100); var hi:f64=F(0); var sq:f64=F(0);
+    while j<5 {
+        var i:i32=0;
+        while i<=240 {
+            let s:f64=Speed(caseid,j,F(i)/F(20)); let delta:f64=s-avg;
+            count=count+1; avg=avg+delta/F(count); m2=m2+delta*(s-avg);
+            lo=Min(lo,s); hi=Max(hi,s); sq=sq+s*s; i=i+1;
+        }
+        j=j+1;
+    }
+    puts("S"); let a:i32=Number(caseid); putc(32); let b:i32=Number(5); putc(32); let c:i32=Number(count);
+    let d:i32=Out(avg); let e:i32=Out(sqrt64(Max(F(0),m2/F(count)))); let f:i32=Out(lo); let g:i32=Out(hi); let h:i32=Out(sqrt64(sq/F(count))); putc(10); ret 0;
+}
+fn main()->i32 {
+    var c:i32=0;
+    while c<8 {
+        var j:i32=0;
+        while j<5 {
+            var i:i32=0; while i<=240 {let a:i32=Sample(c,j,i,240); i=i+1;}
+            let b:i32=Summary(c,j,240); let d:i32=Directions(c,j,240);
+            let e:i32=Summary(c,j,60); let f:i32=Summary(c,j,120); let g:i32=Summary(c,j,480);
+            j=j+1;
+        }
+        let h:i32=Ensemble(c); c=c+1;
+    }
+    ret 0;
+}

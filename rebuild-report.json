@@ -1,0 +1,86 @@
+{
+  "compiler": "Kru R314 native compiler (fixed-size scalar arrays)",
+  "jobs": [
+    {
+      "module": "Pressure",
+      "script": "labs/tools/build_experiment.py",
+      "raw": "labs/data/experiment-native.txt",
+      "records": 376,
+      "returncode": 0,
+      "identical": true,
+      "sha256": "7e8353bb9f13a1497183b851e64979653e0e36365585ae8339ba4dff8fe0f6a6",
+      "log": "{'compiler': 'Kru R314 native compiler (fixed-size scalar arrays)', 'records': 376, 'maximum_absolute_reference_error': 5.072134441341802e-07, 'deterministic': True, 'scope': 'Ideal stationary sphere and infinite cylinder; no vehicle simulation or real measurements.'}\n[[[4, -0.454505, 0.04549500000000001], [8, -0.489976, 0.010023999999999977], [16, -0.497567, 0.0024330000000000185], [32, -0.499396, 0.0006039999999999934], [64, -0.499849, 0.00015100000000001224], [128, -0.499962, 3.799999999998249e-05], [256, -0.499991, 8.999999999981245e-06]], [[4, -1.0, 0.0], [8, -1.0, 0.0], [16, -1.0, 0.0], [32, -1.0, 0.0], [64, -1.0, 0.0], [128, -1.0, 0.0], [256, -1.0, 0.0]]]\n"
+    },
+    {
+      "module": "Wind statistics",
+      "script": "labs/tools/build_statistics.py",
+      "raw": "labs/data/statistics-native.txt",
+      "records": 9848,
+      "returncode": 0,
+      "identical": true,
+      "sha256": "285cf253d429517bcaeecc5f102ed3df03f02ea814b7ee444e17f16b60e123c7",
+      "log": "{\n  \"compiler\": \"Kru R314 native compiler (fixed-size scalar arrays)\",\n  \"scenarios\": 8,\n  \"trials\": 40,\n  \"samples\": 9640,\n  \"summary_records\": 168,\n  \"direction_records\": 40,\n  \"max_absolute_reference_error\": {\n    \"samples\": 1.2032874110445846e-06,\n    \"summary\": 4.949900453965483e-07,\n    \"circular_resultant\": 4.4047454217377435e-07\n  },\n  \"fixed_point_scale\": 1000000,\n  \"scope\": \"Synthetic environmental inputs only; phase variants are not probabilistic weather forecasts.\"\n}\n"
+    },
+    {
+      "module": "Robust statistics",
+      "script": "labs/tools/build_validation.py",
+      "raw": "labs/data/validation-native.txt",
+      "records": 1920,
+      "returncode": 0,
+      "identical": true,
+      "sha256": "0c39a411494251c64be73379ca86de2a62a6fba148b293d323aa23b18ec3a2c8",
+      "log": "{\n  \"compiler\": \"Kru R314 native compiler (fixed-size scalar arrays)\",\n  \"records\": 1920,\n  \"repeatable\": true,\n  \"max_absolute_error\": {\n    \"Q\": 7.427215233946072e-07,\n    \"T\": 4.277418383935583e-07,\n    \"L\": 4.983844572592488e-07,\n    \"B\": 4.860912685700214e-07\n  },\n  \"quantile_method\": \"Nearest rank; native fixed-point values rounded to 1e-6 m/s before sorting\",\n  \"lag_method\": \"Pearson correlation of overlapping shifted sequences; null when variance is zero\",\n  \"scope\": \"Synthetic environmental data only; deterministic trial variants, not confidence intervals or vehicle performance.\"\n}\n"
+    },
+    {
+      "module": "Quadrature",
+      "script": "new-tests/rebuild.py",
+      "raw": "new-tests/quadrature-native.txt",
+      "records": 63,
+      "returncode": 0,
+      "identical": true,
+      "sha256": "90b0a8d55f534260f33c5334535f5cdf4eb18e8d76c9b0e4bfea6a38b9ac7392",
+      "log": "{'compiler': 'Kru R314 native compiler (fixed-size scalar arrays)', 'records': 63, 'max_absolute_reference_discrepancy': 4.999999997368221e-09, 'repeatable': True, 'sha256': '90b0a8d55f534260f33c5334535f5cdf4eb18e8d76c9b0e4bfea6a38b9ac7392', 'export_resolution': 1e-08}\n"
+    },
+    {
+      "module": "Classroom experiments",
+      "script": "independent-labs/rebuild.py",
+      "raw": "independent-labs/native.txt",
+      "records": 868,
+      "returncode": 0,
+      "identical": true,
+      "sha256": "c3df2044d405b38bc070dd3379dfd253f355ec17c18061171435c2838b30f2d1",
+      "log": "{'compiler': 'Kru R314 native compiler (fixed-size scalar arrays)', 'records': 868, 'max_reference_error': [4.976411034363082e-07, 0.0, 0.0], 'repeatable': True, 'sha256': 'c3df2044d405b38bc070dd3379dfd253f355ec17c18061171435c2838b30f2d1', 'export_resolution': 1e-06, 'scope': 'Independent analytical classroom models; synthetic, not measured.'}\n"
+    },
+    {
+      "module": "Shape thermal",
+      "script": "thermal-shapes/rebuild.py",
+      "raw": "thermal-shapes/native.txt",
+      "records": 1674,
+      "returncode": 0,
+      "identical": true,
+      "sha256": "7437b86a40dc09b2274c02c7252caf8063b5baa1992b99c8d78d8c962f4605fc",
+      "log": "{'compiler': 'Kru R314 native compiler (fixed-size scalar arrays)', 'records': 1674, 'max_absolute_error': 5.025588372120637e-07, 'repeatable': True, 'sha256': '7437b86a40dc09b2274c02c7252caf8063b5baa1992b99c8d78d8c962f4605fc'}\n"
+    },
+    {
+      "module": "Hydrostatics",
+      "script": "hydrostatics/rebuild.py",
+      "raw": "hydrostatics/native.txt",
+      "records": 945,
+      "returncode": 0,
+      "identical": true,
+      "sha256": "8fe9aedc6d3f59d67f645fbc38a2431cf5f6294c2f75776eac44610e3968e252",
+      "log": "{'compiler': 'Kru R314 native compiler (fixed-size scalar arrays)', 'records': 945, 'repeatable': True, 'reference_max_absolute_error': {'volume_L': 5.928924462494933e-09, 'force_N': 5.079094176352328e-07, 'bottom_kPa': 5.000000001809113e-07}, 'sha256': '8fe9aedc6d3f59d67f645fbc38a2431cf5f6294c2f75776eac44610e3968e252'}\n"
+    },
+    {
+      "module": "Cooling time integration",
+      "script": "cooling-qa/rebuild.py",
+      "raw": "cooling-qa/native.txt",
+      "records": 6786,
+      "returncode": 0,
+      "identical": true,
+      "sha256": "8b73462548cac74dd9e4f6f9d32b801aa96dacdcfc24e674e308de71c3dc9546",
+      "log": "{\"compiler\": \"Kru R314 native compiler (fixed-size scalar arrays)\", \"records\": 6786, \"configurations\": 90, \"max_absolute_reference_discrepancy_C\": 4.999999987376214e-07, \"repeatable\": true, \"buffer_isolation\": \"native scratch sentinel and independent destination equality checked for every configuration\", \"malformed_streams_rejected\": 5, \"sha256\": \"8b73462548cac74dd9e4f6f9d32b801aa96dacdcfc24e674e308de71c3dc9546\"}\n"
+    }
+  ],
+  "all_pass": true
+}

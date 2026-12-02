@@ -1,0 +1,7 @@
+{
+  "compiler": "Kru R314 native compiler (fixed-size scalar arrays)",
+  "records": 376,
+  "maximum_absolute_reference_error": 5.072134441341802e-07,
+  "deterministic": true,
+  "scope": "Ideal stationary sphere and infinite cylinder; no vehicle simulation or real measurements."
+}

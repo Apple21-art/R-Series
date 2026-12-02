@@ -1,0 +1,33 @@
+{
+  "checks": [
+    {
+      "name": "Homepage, project image and laboratory links",
+      "pass": true
+    },
+    {
+      "name": "All eight Kru modules: exact source and output",
+      "pass": true
+    },
+    {
+      "name": "Section switching and replay link",
+      "pass": true
+    },
+    {
+      "name": "Replay scrub, row navigation, rotation and recorded best result",
+      "pass": true
+    },
+    {
+      "name": "All three replay problems and playback controls",
+      "pass": true
+    },
+    {
+      "name": "Return link target and mobile layout",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "transport": "Chromium set_content; direct HTTP and file navigation blocked by test environment",
+  "pass": true,
+  "scientific_files_unchanged": 44,
+  "prior_suite_regression_checks": 40
+}

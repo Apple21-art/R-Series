@@ -1,0 +1,147 @@
+// Orthographic projections. Camera coordinates are (screen right, screen down,
+// depth toward the observer). Side and oblique views share the tail datum.
+fn Project(mesh:buffer,at:i32,box:buffer,mode:i32,scale:f64,p:buffer,j:i32)->i32 {
+    let x:f64=Coordinate(mesh,at)-(Fixed(box,0)+Fixed(box,4))*K(1,2);
+    let y:f64=Coordinate(mesh,at+4)-(Fixed(box,8)+Fixed(box,12))*K(1,2);
+    let z:f64=Coordinate(mesh,at+8)-Fixed(box,16);
+    var h:f64=z; var v:f64=y; var d:f64=x; var origin:f64=F(65);
+    if mode==2 {
+        // Roll the model 28 degrees and view it 15 degrees off broadside.
+        let rollC:f64=K(882948,1000000); let rollS:f64=K(469472,1000000);
+        let radial:f64=x*rollC+y*rollS;
+        v=y*rollC-x*rollS;
+        h=z*K(965926,1000000)-radial*K(258819,1000000);
+        d=z*K(258819,1000000)+radial*K(965926,1000000);
+    }
+    if mode==3 {h=x; v=y; d=z; origin=F(500);}
+    if mode==4 {h=Coordinate(mesh,at+8)-Fixed(box,20); origin=F(860);}
+    // Fixed screen coordinates in 0.001 px. Vertices outside a close-up may
+    // project far away. These cameras are sized for the supplied three meshes.
+    if abs64(origin+h*scale)>F(180000) || abs64(F(160)-v*scale)>F(180000) || abs64(d)>F(180000) {ret 2;}
+    let a:i32=SetFixed(p,j,origin+h*scale);
+    let b:i32=SetFixed(p,j+4,F(160)-v*scale);
+    let c:i32=SetFixed(p,j+8,d);
+    ret 0;
+}
+fn Edge(ax:f64,ay:f64,bx:f64,by:f64,px:f64,py:f64)->f64 {
+    ret (bx-ax)*(py-ay)-(by-ay)*(px-ax);
+}
+fn PixelBound(x:f64,limit:i32)->i32 {
+    if x<=F(0) {ret 0;} if x>=F(limit) {ret limit;}
+    ret Whole(x,1024);
+}
+fn Hypot(x:f64,y:f64)->f64 {ret sqrt64(x*x+y*y);}
+
+fn Triangle(p:buffer,scale:f64,image:buffer,depth:buffer)->i32 {
+    let ax:f64=Fixed(p,0); let ay:f64=Fixed(p,4); let az:f64=Fixed(p,8);
+    let bx:f64=Fixed(p,12); let by:f64=Fixed(p,16); let bz:f64=Fixed(p,20);
+    let cx:f64=Fixed(p,24); let cy:f64=Fixed(p,28); let cz:f64=Fixed(p,32);
+    let det:f64=Edge(ax,ay,bx,by,cx,cy);
+    if abs64(det)<K(1,1000000) {ret 0;}
+    let l:i32=PixelBound(Min(ax,Min(bx,cx)),999);
+    let r:i32=PixelBound(Max(ax,Max(bx,cx)),999);
+    let t:i32=PixelBound(Min(ay,Min(by,cy)),319);
+    let b:i32=PixelBound(Max(ay,Max(by,cy)),319);
+    let left:f64=Min(ax,Min(bx,cx)); let right:f64=Max(ax,Max(bx,cx));
+    let top:f64=Min(ay,Min(by,cy)); let bottom:f64=Max(ay,Max(by,cy));
+    // Conservative pixel-square intersection keeps a subpixel tip connected.
+    // Triangle edges and the two screen axes are the separating axes.
+    let marginA:f64=(abs64(cx-bx)+abs64(cy-by))*K(1,2);
+    let marginB:f64=(abs64(ax-cx)+abs64(ay-cy))*K(1,2);
+    let marginC:f64=(abs64(bx-ax)+abs64(by-ay))*K(1,2);
+    let sign:f64=copysign64(F(1),det);
+    let area:f64=abs64(det);
+    let ab:f64=Hypot(bx-ax,by-ay)*K(55,100);
+    let bc:f64=Hypot(cx-bx,cy-by)*K(55,100);
+    let ca:f64=Hypot(ax-cx,ay-cy)*K(55,100);
+    // Normal in screen-pixel units, face oriented toward the camera.
+    let nx:f64=((by-ay)*(cz-az)-(bz-az)*(cy-ay))*scale*sign;
+    let ny:f64=((bz-az)*(cx-ax)-(bx-ax)*(cz-az))*scale*sign;
+    let norm:f64=sqrt64(nx*nx+ny*ny+area*area);
+    let light:f64=(K(0-33,100)*nx-K(76,100)*ny+K(56,100)*area)/norm;
+    let shade:i32=1+Whole(Max(F(0),Min(F(1),(light+F(1))*K(1,2)))*F(47),32);
+    var iy:i32=t;
+    while iy<=b {
+        let py:f64=F(iy)+K(1,2);
+        var ix:i32=l;
+        while ix<=r {
+            let px:f64=F(ix)+K(1,2);
+            let a:f64=Edge(bx,by,cx,cy,px,py)*sign;
+            let u:f64=Edge(cx,cy,ax,ay,px,py)*sign;
+            let v:f64=Edge(ax,ay,bx,by,px,py)*sign;
+            if a+marginA>=F(0) && u+marginB>=F(0) && v+marginC>=F(0) && px+K(1,2)>=left && px-K(1,2)<=right && py+K(1,2)>=top && py-K(1,2)<=bottom {
+                let wa:f64=Max(F(0),a); let wb:f64=Max(F(0),u); let wc:f64=Max(F(0),v);
+                let z:f64=(wa*az+wb*bz+wc*cz)/(wa+wb+wc);
+                let encoded:i32=30000001+RoundSigned(z*F(100));
+                let pixel:i32=iy*1000+ix;
+                if encoded>=Word(depth,pixel*4) {
+                    let s:i32=PutWord(depth,pixel*4,encoded);
+                    var color:i32=shade;
+                    if a<bc || u<ca || v<ab {color=color+64;}
+                    image[pixel]=color;
+                }
+            }
+            ix=ix+1;
+        }
+        iy=iy+1;
+    }
+    ret 0;
+}
+fn Render(mesh:buffer,n:i32,box:buffer,mode:i32,scale:f64)->i32 {
+    let p:buffer=buf(36); let depth:buffer=buf(1280000);
+    let img:buffer=buf(320000);
+    var i:i32=0;
+    while i<n {
+        var j:i32=0;
+        while j<3 {
+            let s:i32=Project(mesh,i*50+12+j*12,box,mode,scale,p,j*12);
+            if s!=0 {ret 2;}
+            j=j+1;
+        }
+        let a:i32=Triangle(p,scale,img,depth);
+        i=i+1;
+    }
+    // Mark the visible silhouette before packing display palettes.
+    var y:i32=1;
+    while y<319 {
+        var x:i32=1;
+        while x<999 {
+            let at:i32=y*1000+x;
+            if img[at]>0 {
+                if img[at-1]==0 || img[at+1]==0 || img[at-1000]==0 || img[at+1000]==0 {
+                    img[at]=img[at]+128;
+                }
+            }
+            x=x+1;
+        }
+        y=y+1;
+    }
+    // First four output bytes carry the projection scale in 0.0001 px/mm.
+    if scale>F(50000) || scale<K(1,10000) {ret 2;}
+    let header:buffer=buf(4);
+    let q:i32=PutWord(header,0,RoundSigned(scale*F(10000)));
+    if WriteAll(header)==0 {ret 4;}
+    if WriteAll(img)==0 {ret 4;} ret 0;
+}
+fn main()->i32 {
+    // Byte mode, two little-endian positive i32 display spans in micrometres,
+    // then exactly one complete binary STL file.
+    let cfg:buffer=buf(9); let header:buffer=buf(84);
+    if ReadAll(cfg)==0 {ret 2;} if ReadAll(header)==0 {ret 2;}
+    if header[83]!=0 {ret 2;}
+    let n:i32=Word(header,80);
+    if n<1 || n>100000 {ret 2;}
+    let mesh:buffer=buf(n*50); if ReadAll(mesh)==0 {ret 2;}
+    if getc()!=(0-1) {ret 2;}
+    let box:buffer=buf(24);
+    if Measure(mesh,n,box)==0 {ret 2;}
+    let mode:i32=cfg[0]; if mode==0 {ret Stats(n,box);}
+    if mode>4 || cfg[4]>127 || cfg[8]>127 {ret 2;}
+    let length:f64=F(Word(cfg,1))/F(1000);
+    let span:f64=F(Word(cfg,5))/F(1000);
+    if length<=F(0) || span<=F(0) {ret 2;}
+    var scale:f64=Min(F(870)/length,F(245)/span);
+    if mode==3 {scale=F(245)/span;}
+    if mode==4 {scale=F(750)/Max(F(1),length*K(27,100));}
+    ret Render(mesh,n,box,mode,scale);
+}

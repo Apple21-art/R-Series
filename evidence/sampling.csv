@@ -1,0 +1,9 @@
+scenario,pooled_mean_m_s,population_sd_m_s,min_trial_mean_m_s,max_trial_mean_m_s,max_mean_difference_vs_481_m_s
+Steady,8.0,0.0,8.0,8.0,0.0
+Linear ramp,8.0,3.478505,8.0,8.0,0.0
+Periodic gust,8.011557,3.534661,8.0,8.020511,0.07075999999999993
+Single pulse,6.659751,2.883347,6.659751,6.659751,0.023857999999999713
+Full direction rotation,8.0,0.0,8.0,8.0,0.0
+Multi-frequency variation,9.007385,2.64645,8.995807,9.021748,0.07502500000000012
+Combined variation,8.002311,3.52845,8.0,8.004102,0.014151999999999276
+Calm,0.0,0.0,0.0,0.0,0.0

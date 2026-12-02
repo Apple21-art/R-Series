@@ -1,0 +1,48 @@
+// Independent classroom models: warm water, desk spring, precipitation gauge.
+// No vehicle, geometry optimization, flight or coupled calculations.
+fn Out(x:f64)->i32 {putc(32);ret Number(RoundSigned(x*F(1000000)));}
+fn ExpNeg(x:f64)->f64 {
+ // Range reduction to [0,0.5], then Taylor polynomial and repeated squaring.
+ var y:f64=x;var n:i32=0;
+ while y>K(1,2) {y=y/F(2);n=n+1;}
+ var term:f64=F(1);var sum:f64=F(1);var i:i32=1;
+ while i<=14 {term=F(0)-term*y/F(i);sum=sum+term;i=i+1;}
+ while n>0 {sum=sum*sum;n=n-1;}ret sum;
+}
+fn Record(kind:i32,c:i32,j:i32,x:f64,y:f64)->i32 {
+ let a:i32=Number(kind);putc(32);let b:i32=Number(c);putc(32);let d:i32=Number(j);let e:i32=Out(x);let f:i32=Out(y);putc(10);ret 0;
+}
+fn main()->i32 {
+ var c:i32=0;
+ while c<9 {
+  // Fixed ambient 18, 22, 26 C; cooling constant 0.025, 0.05, 0.075 /min.
+  let ambient:f64=F(18+4*(c/3));let k:f64=K(1+c%3,40);
+  var j:i32=0;
+  while j<=60 {let t:f64=K(j,2);let temp:f64=ambient+(F(40)-ambient)*ExpNeg(k*t);let a:i32=Record(0,c,j,t,temp);j=j+1;}
+  c=c+1;
+ }
+ c=0;
+ while c<3 {
+  // Classroom spring, 20/40/60 N/m, displacement in mm.
+  var j:i32=0;
+  while j<=40 {let mm:f64=F(j);let force:f64=F(20*(c+1))*mm/F(1000);let a:i32=Record(1,c,j,mm,force);j=j+1;}
+  c=c+1;
+ }
+ c=0;
+ while c<4 {
+  // Rain-gauge ideal accumulated depth, 15 minute steps, rates in mm/h.
+  var j:i32=0;var depth:f64=F(0);
+  while j<=48 {
+   if j>0 {
+    var rate:f64=F(0);
+    if c==0 {rate=F(2);}
+    if c==1 {rate=F(4);if j>24 {rate=F(0);}}
+    if c==2 {if j>12 {if j<=36 {rate=F(4);}}}
+    if c==3 {rate=F(8);if j%4!=0 {rate=F(0);}}
+    depth=depth+rate/F(4);
+   }
+   let a:i32=Record(2,c,j,K(j,4),depth);j=j+1;
+  }c=c+1;
+ }
+ ret 0;
+}

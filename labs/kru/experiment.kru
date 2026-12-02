@@ -1,0 +1,34 @@
+// Stationary canonical specimens; no flight model.
+fn Pi()->f64 {ret K(314159265,100000000);}
+fn Sin(x:f64)->f64 {
+ var t:f64=x; var s:f64=x; var i:i32=1;
+ while i<=12 {t=F(0)-t*x*x/F(2*i*(2*i+1));s=s+t;i=i+1;}
+ ret s;
+}
+fn Cp(theta:f64,shape:i32)->f64 {
+ let s:f64=Sin(theta); if shape==0 {ret F(1)-K(9,4)*s*s;}
+ ret F(1)-F(4)*s*s;
+}
+fn Out(x:f64)->i32 {putc(32);ret Number(RoundSigned(x*F(1000000)));}
+fn main()->i32 {
+ var shape:i32=0;
+ while shape<2 {
+  var i:i32=0;
+  while i<=180 {
+   let a:f64=Pi()*F(i)/F(180);let c:f64=Cp(a,shape);
+   puts("P");putc(32);let m:i32=Number(shape);putc(32);let n:i32=Number(i);let o:i32=Out(c);putc(10);i=i+1;
+  }
+  var n:i32=4;
+  while n<=256 {
+   var j:i32=0;var sum:f64=F(0);var weight:f64=F(0);
+   while j<n {
+    let a:f64=Pi()*(F(j)+K(1,2))/F(n);var w:f64=F(1);
+    if shape==0 {w=Sin(a);}
+    sum=sum+w*Cp(a,shape);weight=weight+w;j=j+1;
+   }
+   puts("Q");putc(32);let m:i32=Number(shape);putc(32);let k:i32=Number(n);let o:i32=Out(sum/weight);putc(10);n=n*2;
+  }
+  shape=shape+1;
+ }
+ ret 0;
+}

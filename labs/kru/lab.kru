@@ -1,0 +1,69 @@
+// Offline numerical tables for the independent sphere and plane-stress labs.
+// Integer output is fixed point, scaled by 1,000,000.
+fn Pi()->f64 { ret K(314159265,100000000); }
+fn Sin(x:f64)->f64 {
+    var a:f64=x;
+    while a>Pi() {a=a-F(2)*Pi();}
+    while a<F(0)-Pi() {a=a+F(2)*Pi();}
+    var term:f64=a; var sum:f64=a; var i:i32=1;
+    while i<=10 {
+        term=F(0)-term*a*a/F((2*i)*(2*i+1));
+        sum=sum+term; i=i+1;
+    }
+    ret sum;
+}
+fn Cos(x:f64)->f64 {ret Sin(x+Pi()/F(2));}
+fn Out(x:f64)->i32 {putc(32); ret Number(RoundSigned(x*F(1000000)));}
+fn Angles()->i32 {
+    var i:i32=0;
+    while i<=360 {
+        let a:f64=F(i)*Pi()/F(180);
+        let s:f64=Sin(a); let c:f64=Cos(a);
+        puts("A"); let n:i32=Number(i);
+        let p:i32=Out(s); let q:i32=Out(c);
+        let r:i32=Out(F(1)-K(9,4)*s*s);
+        let u:i32=Out(c*c); let v:i32=Out(F(0)-s*c);
+        putc(10); i=i+1;
+    }
+    ret 0;
+}
+fn Timeline()->i32 {
+    var i:i32=0;
+    while i<=1200 {
+        let t:f64=F(i)/F(100);
+        let a:f64=Pi()*t/F(6); let b:f64=Pi()*t/F(4);
+        puts("T"); let n:i32=Number(i);
+        let p:i32=Out(F(11)-F(7)*Cos(a));
+        let q:i32=Out(F(90)*Sin(a)); let r:i32=Out(F(35)*Sin(b));
+        putc(10); i=i+1;
+    }
+    ret 0;
+}
+fn Height3(x:f64,b:f64)->f64 {
+    var lo:f64=sqrt64(Max(F(0),F(1)-x*x));
+    var hi:f64=b+F(2); var i:i32=0;
+    while i<45 {
+        let y:f64=(lo+hi)/F(2); let rr:f64=x*x+y*y;
+        let v:f64=y*y*(F(1)-F(1)/(rr*sqrt64(rr)));
+        if v<b*b {lo=y;} else {hi=y;}
+        i=i+1;
+    }
+    ret (lo+hi)/F(2);
+}
+fn Path(b:f64,id:i32)->i32 {
+    var k:i32=0;
+    while k<=200 {
+        let x:f64=F(k-100)*K(34,1000);
+        let y:f64=Height3(x,b);
+        puts("P"); let n:i32=Number(id); putc(32); let m:i32=Number(k);
+        let p:i32=Out(x); let q:i32=Out(y); putc(10);
+        k=k+1;
+    }
+    ret 0;
+}
+fn main()->i32 {
+    let a:i32=Angles(); let b:i32=Timeline();
+    let c:i32=Path(K(42,100),0); let d:i32=Path(K(80,100),1);
+    let e:i32=Path(K(125,100),2); let f:i32=Path(K(180,100),3);
+    ret 0;
+}

@@ -1,0 +1,14 @@
+{
+  "compiler": "Kru R314 native compiler (fixed-size scalar arrays)",
+  "records": 1920,
+  "repeatable": true,
+  "max_absolute_error": {
+    "Q": 7.427215233946072e-07,
+    "T": 4.277418383935583e-07,
+    "L": 4.983844572592488e-07,
+    "B": 4.860912685700214e-07
+  },
+  "quantile_method": "Nearest rank; native fixed-point values rounded to 1e-6 m/s before sorting",
+  "lag_method": "Pearson correlation of overlapping shifted sequences; null when variance is zero",
+  "scope": "Synthetic environmental data only; deterministic trial variants, not confidence intervals or vehicle performance."
+}

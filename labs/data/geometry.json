@@ -1,0 +1,62 @@
+[
+  {
+    "name": "blunt",
+    "length": 927.0999755859375,
+    "width": 228.59999084472656,
+    "depth": 228.59999084472656,
+    "faces": 23950,
+    "vertices": 11977,
+    "area": 0.45524256725481693,
+    "volume": 0.0068361291819024955,
+    "closed": true,
+    "winding": true,
+    "components": 1,
+    "color": [
+      0.35,
+      0.78,
+      0.82
+    ],
+    "source_length": 927.0999755859375,
+    "body_faces": 850
+  },
+  {
+    "name": "cone",
+    "length": 927.0999755859375,
+    "width": 228.59999084472656,
+    "depth": 228.59999084472656,
+    "faces": 23950,
+    "vertices": 11977,
+    "area": 0.44146843734931535,
+    "volume": 0.00631903078686227,
+    "closed": true,
+    "winding": true,
+    "components": 1,
+    "color": [
+      0.95,
+      0.64,
+      0.31
+    ],
+    "source_length": 840.739990234375,
+    "body_faces": 850
+  },
+  {
+    "name": "sharp",
+    "length": 927.0999755859375,
+    "width": 228.59999084472656,
+    "depth": 228.59999084472656,
+    "faces": 23950,
+    "vertices": 11977,
+    "area": 0.42316038973290193,
+    "volume": 0.005869512298954871,
+    "closed": true,
+    "winding": true,
+    "components": 1,
+    "color": [
+      0.67,
+      0.59,
+      0.94
+    ],
+    "source_length": 1146.19677734375,
+    "body_faces": 850
+  }
+]

@@ -1,0 +1,44 @@
+// Independent warm-water experiment, not a vehicle simulation.
+// Output buffer stores rounded temperature samples. Scratch is independent.
+fn Ambient(c:i32,t:f64)->f64 {
+ if c==0 {ret F(20);}
+ if c==1 {ret F(18)+K(1,5)*t;}
+ if t<F(15) {ret F(25);} ret F(15);
+}
+fn Slope(c:i32,t:f64,y:f64,k:f64)->f64 {ret k*(Ambient(c,t)-y);}
+fn Run(c:i32,m:i32,n:i32,k:f64,out:buffer,scratch:buffer)->i32 {
+ if buflen(out)<4*(n+1) {ret 1;} if buflen(scratch)<8 {ret 2;}
+ let dt:f64=F(30)/F(n);var y:f64=F(40);var j:i32=0;
+ let init:i32=PutWord(out,0,RoundSigned(y*F(1000000)));
+ while j<n {
+  let t:f64=F(j)*dt;
+  let q:f64=Slope(c,t,y,k);
+  var rate:f64=q;
+  if m==1 {rate=Slope(c,t+dt/F(2),y+dt*q/F(2),k);}
+  y=y+dt*rate;
+  let a:i32=PutWord(scratch,0,j);
+  let b:i32=PutWord(out,4*(j+1),RoundSigned(y*F(1000000)));
+  j=j+1;
+ }
+ ret 0;
+}
+fn main()->i32 {
+ let out:buffer=buf(4*193); let scratch:buffer=buf(8);let saved:buffer=buf(4*193);
+ var c:i32=0;
+ while c<3 {var kidx:i32=0;while kidx<3 {let k:f64=K(kidx+1,40);var m:i32=0;
+  while m<2 {var n:i32=12;while n<=192 {
+   let a:i32=PutWord(scratch,4,123456789);
+   let status:i32=Run(c,m,n,k,out,scratch);if status!=0 {ret 3;}
+   if Word(scratch,4)!=123456789 {ret 4;}
+   var j:i32=0;while j<=n {let b:i32=PutWord(saved,j*4,Word(out,j*4));j=j+1;}
+   // Change scratch state and overwrite a separate destination. First result must survive.
+   let other:i32=Run((c+1)%3,1-m,n,k,saved,scratch);if other!=0 {ret 5;}
+   let again:i32=Run(c,m,n,k,saved,scratch);if again!=0 {ret 6;}
+   j=0;while j<=n {
+    let v:i32=Word(out,4*j);if Word(saved,4*j)!=v {ret 7;}
+    let b:i32=Number(c);putc(32);let d:i32=Number(kidx);putc(32);let e:i32=Number(m);putc(32);let f:i32=Number(n);putc(32);let g:i32=Number(j);putc(32);let h:i32=Number(v);putc(10);j=j+1;
+   }
+   n=n*2;
+  }m=m+1;}kidx=kidx+1;}c=c+1;}
+ ret 0;
+}

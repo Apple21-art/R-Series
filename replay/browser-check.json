@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "initial state",
+    "step",
+    "scrub",
+    "problem selection",
+    "play/pause",
+    "reset",
+    "third problem"
+  ],
+  "pass": true,
+  "errors": []
+}

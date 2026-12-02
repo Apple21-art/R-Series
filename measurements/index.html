@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Measurement evidence</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101718;color:#e9f1eb;font:15px/1.6 system-ui}main{max-width:1000px;margin:auto;padding:24px}h1{font-size:32px;letter-spacing:-.04em;margin:0}p{color:#aebeba}section{background:#172122;border:1px solid #334744;border-radius:12px;padding:20px;margin:16px 0}button,input{font:inherit;color:inherit}button{background:#243d35;border:1px solid #649780;border-radius:6px;padding:8px 14px;cursor:pointer}label{display:block;margin:10px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#101718;padding:12px}#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.metric{padding:12px;border:1px solid #324340;border-radius:7px}.metric b{display:block;font-size:23px}.metric span{font-size:13px;color:#b2c3bd}svg{width:100%;height:auto;display:block}#status{color:#f5ca85;font-weight:600}#err{color:#ffb4ab}a{color:#9ae7c7}</style>
+<main><h1>Measurement evidence</h1><aside class="reader-guide" style="box-sizing:border-box;max-width:100%;margin:12px 0 16px;padding:10px 14px;border:1px solid #a8a18e;border-left:4px solid #54749d;background:#faf7eb;color:#292a2b;font:14px/1.55 Verdana,Arial,sans-serif;overflow-wrap:break-word"><strong>How to compare math with observations</strong><p style="margin:6px 0">Real measurements usually vary a little, even when repeated. Uncertainty describes the limits of how precisely a result is known. This viewer displays statistics that Kru has already computed from imported readings.</p><p style="margin:0"><b>Try this:</b> Start with the demonstration file, which contains invented readings for practice. The blank CSV is a template for your own measurements. No real measurements are included.</p></aside><p>Independent observations · native Kru statistics · traceable uncertainty</p><section><b>Import a result</b><p>Load a JSON result produced by the included Linux command-line adapter. The viewer does not run Kru or recalculate scientific statistics.</p><label>Native result file <input type="file" id="file" accept=".json,application/json"></label><button id="demo">Show synthetic example</button> <button id="blank">Save blank CSV</button><div id="err" role="alert"></div></section><section><div id="status">No measurement results loaded.</div><h2 id="title"></h2><div id="stats"></div><svg id="graph" viewBox="0 0 800 280" aria-label="Individual observations, mean and reference"></svg><p id="meta"></p></section><section><b>Run the native analysis</b><pre>cd measurements
+python3 analyze.py readings.csv --reference 20 --type-b 0.1 --unit C --label "Temperature check" --output observations.json</pre><p>Use your own documented reference, units and standard uncertainty. See measurements/METHODS.md in the extracted package. Independent repetitions are required; synthetic data are not physical observations. Combined standard uncertainty is not a confidence interval.</p></section></main><script>
+const D={
+  "n": 5,
+  "mean": 20.0,
+  "minimum": 19.8,
+  "maximum": 20.2,
+  "sample_sd": 0.1581,
+  "type_a": 0.0707,
+  "combined": 0.1225,
+  "difference_from_reference": 0.0,
+  "label": "Synthetic thermometer readings",
+  "unit": "C",
+  "reference": 20.0,
+  "type_b": 0.1,
+  "provenance": "synthetic demo",
+  "source": "synthetic-demo.csv",
+  "readings": [
+    19.9,
+    20.1,
+    20.0,
+    20.2,
+    19.8
+  ],
+  "export_resolution": 0.0001
+}
+, $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';const metrics=[['n','Readings'],['mean','Mean'],['sample_sd','Sample SD'],['type_a','Type A uncertainty'],['type_b','Type B uncertainty'],['combined','Combined uncertainty'],['reference','Reference'],['difference_from_reference','Difference']];
+function draw(d){if(!Array.isArray(d.readings)||d.readings.length!==d.n||d.n<2||d.n>1000||!d.readings.every(Number.isFinite)||!metrics.every(([k])=>Number.isFinite(d[k]))||typeof d.label!=='string'||typeof d.unit!=='string')throw Error('Invalid result file');$('err').textContent='';$('status').textContent=d.provenance==='synthetic demo'?'SYNTHETIC DEMONSTRATION — not measured evidence':'USER-SUPPLIED — provenance not independently verified';$('title').textContent=d.label;$('stats').replaceChildren();for(const [k,name] of metrics){const el=document.createElement('div');el.className='metric';const v=document.createElement('b'), l=document.createElement('span');v.textContent=k==='n'?d[k]:d[k].toFixed(4);l.textContent=name+(k==='n'?'':' · '+d.unit);el.append(v,l);$('stats').append(el)}$('meta').textContent='Source: '+String(d.source||'unknown')+' · Unit: '+d.unit+' · Fixed-point reporting resolution 0.0001';const s=$('graph');s.replaceChildren();const all=[...d.readings,d.mean,d.reference],a=Math.min(...all),b=Math.max(...all),pad=Math.max((b-a)*.15,.0001),lo=a-pad,hi=b+pad;const X=i=>64+i/(d.n-1)*700,Y=v=>230-(v-lo)/(hi-lo)*194;function add(tag,attr,txt){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attr))e.setAttribute(k,v);if(txt!=null)e.textContent=txt;s.append(e)}for(let i=0;i<5;i++){let v=lo+(hi-lo)*i/4;add('line',{x1:64,x2:764,y1:Y(v),y2:Y(v),stroke:'#334744'});add('text',{x:58,y:Y(v)+4,'text-anchor':'end',fill:'#b2c3bd','font-size':11},v.toPrecision(5))}for(const [v,c] of [[d.mean,'#9ae7c7'],[d.reference,'#e9b56a']])add('line',{x1:64,x2:764,y1:Y(v),y2:Y(v),stroke:c,'stroke-width':2,'stroke-dasharray':'6 4'});d.readings.forEach((v,i)=>add('circle',{cx:X(i),cy:Y(v),r:d.n>100?2:4,fill:'#e9f1eb'}));add('text',{x:64,y:18,fill:'#9ae7c7','font-size':12},'Mean (mint)');add('text',{x:200,y:18,fill:'#e9b56a','font-size':12},'Reference (amber)');add('text',{x:414,y:266,fill:'#b2c3bd','text-anchor':'middle','font-size':13},'Reading index 1–'+d.n)}
+$('demo').onclick=()=>draw(D);$('file').onchange=async e=>{try{if(e.target.files[0])draw(JSON.parse(await e.target.files[0].text()))}catch(e){$('err').textContent=e.message}};$('blank').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob(['reading\n'],{type:'text/csv'}));a.href=u;a.download='readings.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+</script></html>

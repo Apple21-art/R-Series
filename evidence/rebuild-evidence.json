@@ -1,0 +1,53 @@
+{
+  "experiment": {
+    "records": 376,
+    "sha256": "7e8353bb9f13a1497183b851e64979653e0e36365585ae8339ba4dff8fe0f6a6",
+    "fresh_rebuild_matches_archive": true,
+    "native_verification": {
+      "compiler": "Kru R314 native compiler (fixed-size scalar arrays)",
+      "records": 376,
+      "maximum_absolute_reference_error": 5.072134441341802e-07,
+      "deterministic": true,
+      "scope": "Ideal stationary sphere and infinite cylinder; no vehicle simulation or real measurements."
+    }
+  },
+  "statistics": {
+    "records": 9848,
+    "sha256": "285cf253d429517bcaeecc5f102ed3df03f02ea814b7ee444e17f16b60e123c7",
+    "fresh_rebuild_matches_archive": true,
+    "native_verification": {
+      "compiler": "Kru R314 native compiler (fixed-size scalar arrays)",
+      "scenarios": 8,
+      "trials": 40,
+      "samples": 9640,
+      "summary_records": 168,
+      "direction_records": 40,
+      "max_absolute_reference_error": {
+        "samples": 1.2032874110445846e-06,
+        "summary": 4.949900453965483e-07,
+        "circular_resultant": 4.4047454217377435e-07
+      },
+      "fixed_point_scale": 1000000,
+      "scope": "Synthetic environmental inputs only; phase variants are not probabilistic weather forecasts."
+    }
+  },
+  "validation": {
+    "records": 1920,
+    "sha256": "0c39a411494251c64be73379ca86de2a62a6fba148b293d323aa23b18ec3a2c8",
+    "fresh_rebuild_matches_archive": true,
+    "native_verification": {
+      "compiler": "Kru R314 native compiler (fixed-size scalar arrays)",
+      "records": 1920,
+      "repeatable": true,
+      "max_absolute_error": {
+        "Q": 7.427215233946072e-07,
+        "T": 4.277418383935583e-07,
+        "L": 4.983844572592488e-07,
+        "B": 4.860912685700214e-07
+      },
+      "quantile_method": "Nearest rank; native fixed-point values rounded to 1e-6 m/s before sorting",
+      "lag_method": "Pearson correlation of overlapping shifted sequences; null when variance is zero",
+      "scope": "Synthetic environmental data only; deterministic trial variants, not confidence intervals or vehicle performance."
+    }
+  }
+}

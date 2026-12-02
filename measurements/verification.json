@@ -1,0 +1,18 @@
+{
+  "cases": 105,
+  "scalar_checks": 735,
+  "invalid_payloads_rejected": 7,
+  "max_absolute_error": 5.000000010113581e-05,
+  "repeatable": true,
+  "compiler": "Kru R314 native compiler (fixed-size scalar arrays)",
+  "demo": {
+    "n": 5,
+    "mean": 20.0,
+    "minimum": 19.8,
+    "maximum": 20.2,
+    "sample_sd": 0.1581,
+    "type_a": 0.0707,
+    "combined": 0.1225,
+    "difference_from_reference": 0.0
+  }
+}
